@@ -4,11 +4,11 @@ languages:
     name: English
     url: /
     name_label: "Jerónimo Gutiérrez Balanta"
-    name_desc: "/Artist and designer between Cali and Bremen."
+    name_desc: "Artist and designer between Cali and Bremen."
     home_label: "Home"
     home_desc: "You are here."
     about_label: "About"
-    about_desc: "/CV and surprising information?"
+    about_desc: "CV and surprising information?"
     contact_label: "Contact"
     contact_desc: "Do you have an idea, a collaboration, or money to spend? I'm all ears."
     all_projects_label: "all Projects"
@@ -28,11 +28,11 @@ languages:
     name: Español
     url: /es/
     name_label: "Jerónimo Gutiérrez Balanta"
-    name_desc: "/Artista y diseñador entre Cali y Bremen."
+    name_desc: "Artista y diseñador entre Cali y Bremen."
     home_label: "Inicio"
     home_desc: "Estás aquí."
     about_label: "Acerca"
-    about_desc: "/CV ¿e información sorprendente?"
+    about_desc: "CV ¿e información sorprendente?"
     contact_label: "Contacto"
     contact_desc: "¿Tienes una idea, una colaboración o plata para gastar? Soy todo oídos."
     all_projects_label: "todos los Proyectos"
@@ -52,11 +52,11 @@ languages:
     name: Deutsch
     url: /de/
     name_label: "Jerónimo Gutiérrez Balanta"
-    name_desc: "/Künstler und Designer zwischen Cali und Bremen."
+    name_desc: "Künstler und Designer zwischen Cali und Bremen."
     home_label: "Start"
     home_desc: "Du bist hier."
     about_label: "Über"
-    about_desc: "/Lebenslauf und überraschende Infos?"
+    about_desc: "Lebenslauf und überraschende Infos?"
     contact_label: "Kontakt"
     contact_desc: "Eine Idee, eine Kooperation oder Geld zum Ausgeben? Ich bin ganz Ohr."
     all_projects_label: "alle Projekte"
@@ -76,11 +76,11 @@ languages:
     name: 中文
     url: /zh/
     name_label: "Jerónimo Gutiérrez Balanta"
-    name_desc: "/往返于卡利与不来梅的艺术家和设计师。"
+    name_desc: "往返于卡利与不来梅的艺术家和设计师。"
     home_label: "主页"
     home_desc: "你在这里。"
     about_label: "关于"
-    about_desc: "/简历和意想不到的信息？"
+    about_desc: "简历和意想不到的信息？"
     contact_label: "联系"
     contact_desc: "有想法、想合作，或者有预算要花？我洗耳恭听。"
     all_projects_label: "全部项目"
@@ -100,11 +100,11 @@ languages:
     name: 한국어
     url: /ko/
     name_label: "Jerónimo Gutiérrez Balanta"
-    name_desc: "/칼리와 브레멘을 오가는 아티스트이자 디자이너."
+    name_desc: "칼리와 브레멘을 오가는 아티스트이자 디자이너."
     home_label: "홈"
     home_desc: "인덱스."
     about_label: "소개"
-    about_desc: "/이력서와 의외의 정보들?"
+    about_desc: "이력서와 의외의 정보들?"
     contact_label: "연락처"
     contact_desc: "아이디어, 협업 제안, 혹은 쓸 예산이 있으신가요? 언제든 환영합니다."
     all_projects_label: "전체 프로젝트"

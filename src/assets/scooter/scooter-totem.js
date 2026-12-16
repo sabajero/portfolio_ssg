@@ -447,6 +447,9 @@ function initScooterTotem(canvasEl, containerEl) {
       );
       scooter.flying = true;
       scooter.flightElapsed = 0;
+      scooter.fallenSide = Math.random() < 0.5 ? -1 : 1;
+      scooter.settledPos = new THREE.Vector3(0, 0.09, 0);
+      scooter.settledRot = new THREE.Euler(0, 0, 84 * DEG * scooter.fallenSide);
       scatteredGroup.add(scooter.root);
       scatteredScooters.push(scooter);
     });
@@ -455,13 +458,15 @@ function initScooterTotem(canvasEl, containerEl) {
     modeTimer = 0;
   }
 
+  const ledBaseColor = new THREE.Color(COLOR_LED);
+
   function updateScooterEffects(scooter, dt, awake) {
-    // Glowing white status LED breathing / wake pulse
+    // Glowing green status LED breathing / wake pulse
     scooter.ledPhase = (scooter.ledPhase + dt * 1.9) % TAU;
     const level = awake
       ? 1.0
-      : 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(scooter.ledPhase));
-    scooter.ledMat.color.setRGB(level, level, level);
+      : 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(scooter.ledPhase));
+    scooter.ledMat.color.copy(ledBaseColor).multiplyScalar(level);
 
     // Sputtering spark flicker
     if (scooter.config.brokenState === "SPUTTERING_TILT") {
@@ -493,7 +498,7 @@ function initScooterTotem(canvasEl, containerEl) {
     }
   }
 
-  // Click or press Enter/Space on the horizontal oval to scatter the totem!
+  // Click or press Enter/Space on the stage to scatter the totem!
   containerEl.addEventListener("click", triggerScatter);
   containerEl.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
@@ -634,13 +639,16 @@ function initScooterTotem(canvasEl, containerEl) {
                 s.vel.z *= nextSpd / spd;
               }
               s.spin.lerp(new THREE.Vector3(0, 0, 0), Math.min(9 * dt, 1));
-              s.visualRoot.rotation.x += (s.baseVisualRot.x - s.visualRoot.rotation.x) * Math.min(10 * dt, 1);
-              s.visualRoot.rotation.z += (s.baseVisualRot.z - s.visualRoot.rotation.z) * Math.min(10 * dt, 1);
+              // Settle naturally fallen on its side where it landed (never snapping upright)
+              const fallZ = 84 * DEG * s.fallenSide;
+              s.visualRoot.rotation.x += (0 - s.visualRoot.rotation.x) * Math.min(8 * dt, 1);
+              s.visualRoot.rotation.z += (fallZ - s.visualRoot.rotation.z) * Math.min(8 * dt, 1);
+              s.visualRoot.position.y += (0.09 - s.visualRoot.position.y) * Math.min(8 * dt, 1);
               if (nextSpd < 0.18 || s.flightElapsed > 3.5) {
                 s.flying = false;
                 s.vel.set(0, 0, 0);
-                s.visualRoot.position.copy(s.baseVisualPos);
-                s.visualRoot.rotation.copy(s.baseVisualRot);
+                s.settledPos.copy(s.visualRoot.position);
+                s.settledRot.copy(s.visualRoot.rotation);
               }
             }
           }
@@ -665,17 +673,17 @@ function initScooterTotem(canvasEl, containerEl) {
       for (const s of scatteredScooters) {
         updateScooterEffects(s, dt, true);
         s.shakeTime += dt;
-        // Pre-merge gathering shake + pull inward
+        // Shiver and drag inward directly from the exact fallen pose on the floor
         s.root.position.lerp(gatherTarget, Math.min(2.6 * dt, 1));
         s.visualRoot.position.set(
-          s.baseVisualPos.x + Math.sin(s.shakeTime * 48) * 0.04,
-          s.baseVisualPos.y + Math.abs(Math.sin(s.shakeTime * 32)) * 0.05,
-          s.baseVisualPos.z + Math.cos(s.shakeTime * 44) * 0.04
+          s.settledPos.x + Math.sin(s.shakeTime * 48) * 0.04,
+          s.settledPos.y + Math.abs(Math.sin(s.shakeTime * 32)) * 0.05,
+          s.settledPos.z + Math.cos(s.shakeTime * 44) * 0.04
         );
         s.visualRoot.rotation.set(
-          s.baseVisualRot.x + Math.sin(s.shakeTime * 38) * 8 * DEG,
-          s.baseVisualRot.y,
-          s.baseVisualRot.z + Math.cos(s.shakeTime * 42) * 10 * DEG
+          s.settledRot.x + Math.sin(s.shakeTime * 38) * 8 * DEG,
+          s.settledRot.y,
+          s.settledRot.z + Math.cos(s.shakeTime * 42) * 10 * DEG
         );
       }
 

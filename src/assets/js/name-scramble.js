@@ -56,6 +56,7 @@
       display.classList.add("is-nickname");
 
       clearInterval(interval);
+      const scrambleLen = Math.min(target.length, 10);
       interval = setInterval(() => {
         if (!active) {
           clearTimers();
@@ -68,7 +69,7 @@
           display.textContent = target;
           timer = setTimeout(runStep, HOLD_MS);
         } else {
-          display.textContent = randomText(target.length);
+          display.textContent = randomText(scrambleLen);
         }
       }, FRAME_MS);
     }
@@ -114,5 +115,24 @@
 
     syncMobileAuto();
     mobileQuery.addEventListener("change", syncMobileAuto);
+  });
+
+  // Tap-to-open toggle for Contact pill on mobile/touchscreens (never intercepts links)
+  const contacts = Array.from(document.querySelectorAll(".bl-contact"));
+  contacts.forEach((contact) => {
+    const trigger = contact.querySelector(".bl-contact__trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", (e) => {
+      if (!mobileQuery.matches) return;
+      e.stopPropagation();
+      const willOpen = !contact.classList.contains("is-open");
+      contacts.forEach((c) => c.classList.remove("is-open"));
+      if (willOpen) contact.classList.add("is-open");
+    });
+  });
+  document.addEventListener("click", (e) => {
+    contacts.forEach((c) => {
+      if (!c.contains(e.target)) c.classList.remove("is-open");
+    });
   });
 })();

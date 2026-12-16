@@ -342,14 +342,16 @@ body.landing .site-main {
 }
 
 .bl-contact:hover .bl-contact__trigger,
-.bl-contact:focus-within .bl-contact__trigger {
+.bl-contact:focus-within .bl-contact__trigger,
+.bl-contact.is-open .bl-contact__trigger {
   background-color: var(--highlight);
   padding-right: 1.75em;
   border-radius: 0.25em 999px 999px 999px;
 }
 
 .bl-contact:hover .bl-contact__menu,
-.bl-contact:focus-within .bl-contact__menu {
+.bl-contact:focus-within .bl-contact__menu,
+.bl-contact.is-open .bl-contact__menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -418,8 +420,15 @@ body.landing .site-main {
   font-weight: 500;
 }
 
-.bl-lang-link:hover,
-.bl-lang-link:focus-visible {
+.bl-lang-link.is-disabled {
+  color: var(--ink-muted);
+  opacity: 0.42;
+  cursor: default;
+  pointer-events: none;
+}
+
+a.bl-lang-link:hover,
+a.bl-lang-link:focus-visible {
   color: var(--ink);
   background-color: var(--highlight);
   border-radius: 0;
@@ -792,6 +801,11 @@ body.landing .site-main {
   .baseline-stream {
     line-height: 1.3;
     text-align: left;
+  }
+
+  /* Hide project descriptions on mobile landing to keep it clean and breathable */
+  body.landing .bl-desc--project {
+    display: none;
   }
 
   .archive-link {

@@ -59,7 +59,7 @@ eleventyComputed:
       {% set pDesc = locale.project_descs[project.data.title] or (project.data.description | shortDesc(72)) %}
       <span class="bl-item">
         <a href="{{ project.url }}" class="bl-link">{{ project.data.title }} <span class="bl-year">{{ project.data.year }}</span><span class="bl-ret" aria-hidden="true">↵</span></a>
-        {% if pDesc %}<span class="bl-desc">{{ pDesc }}</span>{% endif %}
+        {% if pDesc %}<span class="bl-desc bl-desc--project">{{ pDesc }}</span>{% endif %}
       </span>
       {% endfor %}
 

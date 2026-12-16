@@ -2,15 +2,6 @@
 {% set activeLang = pageLang or 'en' %}
 
 <span class="bl-item">
-  <span class="bl-name" tabindex="0">
-    <span class="bl-name__slot">
-      <span class="bl-name__ghost" aria-hidden="true">{{ site.title }}</span>
-      <span class="bl-name__display" data-original="{{ site.title }}">{{ site.title }}</span>
-    </span>
-  </span>
-</span>
-
-<span class="bl-item">
   <a href="/" class="bl-link">Home<span class="bl-ret" aria-hidden="true">↵</span></a>
 </span>
 
@@ -38,5 +29,5 @@
 </span>
 
 <span class="bl-item bl-item--lang" role="group" aria-label="Language">
-  {%- for l in i18n.languages -%}<a href="{{ l.url }}" class="bl-lang-link{% if l.code == activeLang %} is-active{% endif %}" hreflang="{{ l.code }}">{{ l.label }}</a>{%- endfor -%}
+  {%- for l in i18n.languages -%}{% if l.code == 'en' %}<span class="bl-lang-link is-active" aria-current="true">{{ l.label }}</span>{% else %}<span class="bl-lang-link is-disabled" aria-disabled="true">{{ l.label }}</span>{% endif %}{%- endfor -%}
 </span>
