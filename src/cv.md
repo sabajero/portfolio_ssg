@@ -1,6 +1,7 @@
 ---
 layout: page.njk
-title: ""
+title: "CV"
+navTitle: "CV"
 bodyClass: page-cv
 description: "Curriculum Vitae of Jerónimo Gutiérrez Balanta"
 ---

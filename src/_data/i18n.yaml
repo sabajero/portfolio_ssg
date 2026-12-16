@@ -1,0 +1,120 @@
+languages:
+  - code: en
+    label: EN
+    name: English
+    url: /
+    name_label: "Jerónimo Gutiérrez Balanta"
+    name_desc: "Artist-researcher and designer between Cali and Bremen."
+    home_label: "Home"
+    home_desc: "Index."
+    about_label: "About"
+    about_desc: "Biography, practice, education and CV."
+    contact_label: "Contact"
+    contact_desc: "Collaborations, commissions and email."
+    all_projects_label: "All Projects"
+    all_projects_desc: "Complete list of works, experiments and commissions."
+    blog_label: "Blog"
+    blog_desc: "Notes on slowness, drawing and studio process."
+    project_descs:
+      "Oscillations~": "Generative riso identity for HfK Bremen graduation festival."
+      "DM Hochschultage": "Visual identity, wayfinding and web archive for Digital Media Bremen."
+      "Alma Corp": "Outsourcing and post-capitalist imaginaries: game, zine and audio."
+      "Aura Coffee Company": "Audio essay on family narratives, labor and 1960s coffee factories."
+      "PANDEMICA": "Research-creation thesis and virtual art book on Covid-19 memory."
+      "Ahora sin cielo abierto": "Visual research and grant project on territory and memory."
+
+  - code: es
+    label: ES
+    name: Español
+    url: /es/
+    name_label: "Jerónimo Gutiérrez Balanta"
+    name_desc: "Artista-investigador y diseñador entre Cali y Bremen."
+    home_label: "Inicio"
+    home_desc: "Índice."
+    about_label: "Acerca"
+    about_desc: "Biografía, práctica, formación y CV."
+    contact_label: "Contacto"
+    contact_desc: "Colaboraciones, encargos y correo."
+    all_projects_label: "Todos los proyectos"
+    all_projects_desc: "Lista completa de obras, experimentos y encargos."
+    blog_label: "Blog"
+    blog_desc: "Notas sobre lentitud, dibujo y proceso de taller."
+    project_descs:
+      "Oscillations~": "Identidad generativa en riso para el festival de grado HfK Bremen."
+      "DM Hochschultage": "Identidad visual, señalética y archivo web para Digital Media Bremen."
+      "Alma Corp": "Tercerización e imaginarios postcapitalistas: videojuego, zine y audio."
+      "Aura Coffee Company": "Ensayo sonoro sobre memoria familiar, trabajo y fábricas de café."
+      "PANDEMICA": "Tesis de investigación-creación y libro de arte virtual sobre la pandemia."
+      "Ahora sin cielo abierto": "Investigación visual y beca sobre territorio y memoria."
+
+  - code: de
+    label: DE
+    name: Deutsch
+    url: /de/
+    name_label: "Jerónimo Gutiérrez Balanta"
+    name_desc: "Künstler-Forscher und Designer zwischen Cali und Bremen."
+    home_label: "Start"
+    home_desc: "Index."
+    about_label: "Über"
+    about_desc: "Biografie, Praxis, Ausbildung und Lebenslauf."
+    contact_label: "Kontakt"
+    contact_desc: "Kooperationen, Aufträge und E-Mail."
+    all_projects_label: "Alle Projekte"
+    all_projects_desc: "Vollständige Liste aller Arbeiten, Experimente und Aufträge."
+    blog_label: "Blog"
+    blog_desc: "Notizen zu Langsamkeit, Zeichnen und Studio-Prozess."
+    project_descs:
+      "Oscillations~": "Generative Riso-Identität für das HfK Bremen Abschlussfestival."
+      "DM Hochschultage": "Visuelle Identität, Leitsystem und Webarchiv für Digital Media Bremen."
+      "Alma Corp": "Outsourcing und Postkapitalismus: Spiel, Zine und Audioarbeit."
+      "Aura Coffee Company": "Audio-Essay über Familiengeschichte, Arbeit und Kaffeefabriken."
+      "PANDEMICA": "Forschungsarbeit und virtuelles Künstlerbuch zur Covid-19-Erinnerung."
+      "Ahora sin cielo abierto": "Visuelle Forschung und Stipendium zu Territorium und Erinnerung."
+
+  - code: zh
+    label: 中文
+    name: 中文
+    url: /zh/
+    name_label: "Jerónimo Gutiérrez Balanta"
+    name_desc: "往返于哥伦比亚卡利与德国不来梅的艺术研究者及设计师。"
+    home_label: "主页"
+    home_desc: "索引。"
+    about_label: "关于"
+    about_desc: "个人简介、艺术实践、教育背景与简历。"
+    contact_label: "联系"
+    contact_desc: "合作洽谈、项目委托与邮件。"
+    all_projects_label: "全部项目"
+    all_projects_desc: "所有作品、实验与商业委托完整列表。"
+    blog_label: "博客"
+    blog_desc: "关于慢速、绘画与工作室过程的随笔。"
+    project_descs:
+      "Oscillations~": "不来梅艺术学院毕业展生成式孔版印刷视觉识别系统。"
+      "DM Hochschultage": "不来梅数字媒体开放日视觉识别、导视系统与网页档案。"
+      "Alma Corp": "关于外包与后资本主义想象的三部曲：游戏、独立杂志与声音。"
+      "Aura Coffee Company": "探讨家族叙事、劳动与六十年代咖啡工厂的声音散文。"
+      "PANDEMICA": "关于新冠疫情记忆的研究创作论文与虚拟艺术书。"
+      "Ahora sin cielo abierto": "关于地域与记忆的视觉研究与资助项目。"
+
+  - code: ko
+    label: 한국어
+    name: 한국어
+    url: /ko/
+    name_label: "Jerónimo Gutiérrez Balanta"
+    name_desc: "칼리와 브레멘을 오가며 활동하는 아티스트-리서처이자 디자이너."
+    home_label: "홈"
+    home_desc: "인덱스."
+    about_label: "소개"
+    about_desc: "약력, 작업 방식, 학력 및 이력서."
+    contact_label: "연락처"
+    contact_desc: "협업, 의뢰 및 이메일."
+    all_projects_label: "전체 프로젝트"
+    all_projects_desc: "모든 작업, 실험 및 커미션 전체 목록."
+    blog_label: "블로그"
+    blog_desc: "느림, 드로잉 및 스튜디오 과정에 대한 기록."
+    project_descs:
+      "Oscillations~": "브레멘 예술대학 졸업 페스티벌을 위한 제너러티브 리소 아이덴티티."
+      "DM Hochschultage": "브레멘 디지털 미디어 오픈데이 비주얼 아이덴티티, 사이니지 및 웹 아카이브."
+      "Alma Corp": "아웃소싱과 탈자본주의 상상력 탐구: 비디오 게임, 진, 오디오."
+      "Aura Coffee Company": "가족 서사, 노동, 1960년대 커피 공장에 관한 오디오 에세이."
+      "PANDEMICA": "코로나19 기억을 다룬 리서치-크리에이션 논문 및 가상 아트북."
+      "Ahora sin cielo abierto": "영토와 기억에 관한 시각 연구 및 그랜트 프로젝트."

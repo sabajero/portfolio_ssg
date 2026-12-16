@@ -5,7 +5,7 @@
   "description": "High-performance minimalist artist portfolio — Digital Sovereignty",
   "scripts": {
     "dev": "eleventy --serve --watch",
-    "build": "eleventy",
+    "build": "rm -rf _site && eleventy",
     "clean": "rm -rf _site"
   },
   "dependencies": {

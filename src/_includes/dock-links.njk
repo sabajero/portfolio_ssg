@@ -1,0 +1,45 @@
+{# Shared interactive navigation stream used inside the fixed bottom Element on all subpages #}
+{% set activeLang = pageLang or 'en' %}
+
+<span class="bl-item">
+  <span class="bl-name" tabindex="0">
+    <span class="bl-name__slot">
+      <span class="bl-name__default">{{ site.title }}</span>
+      <span class="bl-name__hover" aria-hidden="true">@sabajero</span>
+    </span><span class="dot dot--green" aria-hidden="true"></span>
+  </span>
+</span>
+
+<span class="bl-item">
+  <a href="/" class="bl-link">Home<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--green" aria-hidden="true"></span></a>
+</span>
+
+<span class="bl-item">
+  <a href="/about/" class="bl-link">About<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--green" aria-hidden="true"></span></a>
+</span>
+
+<span class="bl-item">
+  <span class="bl-contact" tabindex="0">
+    <span class="bl-contact__menu" aria-label="Contact links">
+      <a href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+    </span>
+    <span class="bl-contact__trigger">Contact<span class="dot dot--green" aria-hidden="true"></span></span>
+  </span>
+</span>
+
+<span class="bl-item">
+  <a href="/projects/" class="bl-link bl-link--all">All Projects<span class="bl-ret" aria-hidden="true">↵</span><span class="dot-wave" aria-hidden="true"><span></span><span></span><span></span></span></a>
+</span>
+
+<span class="bl-item">
+  <a href="/blog/" class="bl-link">Blog<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--red" aria-hidden="true"></span></a>
+</span>
+
+<span class="bl-item bl-item--lang" role="group" aria-label="Language">
+  <span class="dot dot--red bl-lang-sep" aria-hidden="true"></span>
+  {% for l in i18n.languages %}
+  <a href="{{ l.url }}" class="bl-lang-link{% if l.code == activeLang %} is-active{% endif %}" hreflang="{{ l.code }}">{{ l.label }}</a>
+  {% endfor %}
+</span>

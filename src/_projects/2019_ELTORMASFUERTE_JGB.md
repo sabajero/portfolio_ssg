@@ -17,7 +17,6 @@ images:
   - "/assets/images/projects/2019_TORO/15 Hijos Héctor con Sombra abelardo.webp"
   - "/assets/images/projects/2019_TORO/18 Héctor Mario recorte periódico.webp"
   - "/assets/images/projects/2019_TORO/2 Héctor Frontal.webp"
-  - "/assets/images/projects/2019_TORO/2 Héctor Reverso.webp"
   - "/assets/images/projects/2019_TORO/20 Héctor Mario Mar abierto.webp"
   - "/assets/images/projects/2019_TORO/21 Héctor Mario Fútbol.webp"
   - "/assets/images/projects/2019_TORO/23 Héctor Health center.webp"
@@ -31,8 +30,8 @@ images:
   - "/assets/images/projects/2019_TORO/6 Hijos Héctor Mario y esposa.webp"
   - "/assets/images/projects/2019_TORO/9 Héctor Mario tickets.webp"
   - "/assets/images/projects/2019_TORO/Main_Héctor Mario borroso.webp"
-  - "/assets/images/projects/2019_TORO/Toro.jpg"
-  - "/assets/images/projects/2019_TORO/y10 inverted.png"
+  - "/assets/images/projects/2019_TORO/Toro.webp"
+  - "/assets/images/projects/2019_TORO/y10 inverted.webp"
 ---
 ![Carta](/assets/images/projects/2019_TORO/video/carta.gif)
 *"Letter", Animation, 1 min. 2019.*

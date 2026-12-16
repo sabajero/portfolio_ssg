@@ -3,72 +3,66 @@ layout: base.njk
 bodyClass: project-page
 ---
 
-<article class="project">
-  <!-- Body (Markdown content) — the single title and metadata -->
-  <h1 class="project__title" style="margin-bottom: 0.5rem;">{{ title }}</h1>
-  
-  <header class="project__meta-bar" style="margin-top: 0; margin-bottom: 2rem;">
-    <div class="project__meta-bar__left pv-proj-categories">
-      {% for cat in categories | limit(5) %}
-      <span class="cat-pill" style="--cat-bg: {{ cat | hashColor }}">
-        <span class="cat-pill-icon">{{ cat | firstLetter }}</span>
-        <span class="cat-pill-text">{{ cat | restOfWord }}</span>
-      </span>
-      {% endfor %}
+<article class="project-shell">
+  {# ── Project images & body scroll smoothly behind the fixed bottom Element ── #}
+  <section id="project-content" class="page-wrap project-content-section">
+    {% if cover_image %}
+      <div class="prose project-body">
+        <img src="{{ cover_image }}" alt="{{ title }}" loading="eager" decoding="async" />
+      </div>
+    {% endif %}
+
+    <div class="prose project-body">
+      {{ content | safe }}
     </div>
-    <div class="project__meta-bar__right">
-      {% set previousProject = collections.projects | getPreviousCollectionItem(page) %}
-      {% set nextProject = collections.projects | getNextCollectionItem(page) %}
-      {% if previousProject %}
-      <a href="{{ previousProject.url }}" class="project__nav-link">&larr; Prev</a>
-      {% endif %}
-      {% if nextProject %}
-      <a href="{{ nextProject.url }}" class="project__nav-link">Next &rarr;</a>
-      {% endif %}
+
+    {% if images and images.length > 0 %}
+      <section class="project-gallery" aria-label="{{ title }} gallery">
+        {% for img in images %}
+          <figure class="project-gallery__item">
+            <img src="{{ img }}" alt="{{ title }} — image {{ loop.index }}" loading="lazy" decoding="async" />
+          </figure>
+        {% endfor %}
+      </section>
+    {% endif %}
+  </section>
+
+  {# ── Fixed bottom Element with feathered blur gradient ── #}
+  <footer class="project-dock" aria-label="Project info and navigation">
+    <div class="project-dock__inner">
+      <p class="baseline-stream">
+        <span class="bl-item">
+          <span class="bl-title-static">{{ title }} <span class="bl-year">{{ year }}</span><span class="bl-ret" aria-hidden="true">↵</span>{% if featured %}<span class="dot dot--yellow" aria-hidden="true"></span>{% else %}<span class="dot dot--red" aria-hidden="true"></span>{% endif %}</span>
+          {% if description %}<span class="bl-desc">{{ description | mdLinks | safe }}</span>{% endif %}
+        </span>
+
+        {% if categories and categories.length > 0 %}
+          <span class="bl-item">
+            <span class="bl-title-static">{{ categories | join(' ') }}{% if featured %}<span class="dot dot--yellow" aria-hidden="true"></span>{% else %}<span class="dot dot--red" aria-hidden="true"></span>{% endif %}</span>
+          </span>
+        {% endif %}
+
+        {% include "dock-links.njk" %}
+      </p>
     </div>
-  </header>
-
-  <!-- Cover image -->
-  {% if cover_image %}
-  <div class="project__cover">
-    <img src="{{ cover_image }}" alt="{{ title }}" loading="eager" />
-  </div>
-  {% endif %}
-
-  <!-- Body (Markdown content) — the ## Title heading inside acts as the page title -->
-  <div class="project__body">
-    {{ content | safe }}
-  </div>
-
-  <!-- Image gallery -->
-  {% if images and images.length > 0 %}
-  <div class="project__gallery">
-    {% for img in images %}
-    <figure class="project__gallery-item">
-      <img src="{{ img }}" alt="{{ title }} — image {{ loop.index }}" loading="lazy" />
-    </figure>
-    {% endfor %}
-  </div>
-  {% endif %}
-
-  <!-- Awards -->
-  {% if awards and awards.length > 0 %}
-  <aside class="project__awards">
-    <h2 class="project__awards-title">Awards</h2>
-    <ul>
-      {% for award in awards %}
-      <li>{{ award.name }}{% if award.category %} — {{ award.category }}{% endif %} ({{ award.year }})</li>
-      {% endfor %}
-    </ul>
-  </aside>
-  {% endif %}
-
-  <!-- Edition / print info -->
-  {% if edition %}
-  <p class="project__edition">Edition: {{ edition }}</p>
-  {% endif %}
-
-  <footer class="project__footer">
-    <a href="/projects/">&larr; All Projects</a>
   </footer>
 </article>
+
+{% if 'pv-artbook-carousel' in content %}
+<script>
+document.querySelectorAll('.pv-artbook-carousel').forEach((carousel) => {
+  const slides = Array.from(carousel.querySelectorAll('.pv-artbook-slide'));
+  if (!slides.length) return;
+  let index = 0;
+  const show = (i) => {
+    slides.forEach((s) => s.classList.remove('is-active'));
+    slides[i].classList.add('is-active');
+  };
+  show(0);
+  const prev = carousel.querySelector('.prev');
+  const next = carousel.querySelector('.next');
+  if (prev) prev.addEventListener('click', () => { index = (index - 1 + slides.length) % slides.length; show(index); });
+  if (next) next.addEventListener('click', () => { index = (index + 1) % slides.length; show(index); });
+});
+</script>
+{% endif %}

@@ -1,28 +1,27 @@
 ---
 layout: base.njk
-title: "Projects"
-bodyClass: projects-page projects-index
-description: "Browse all projects."
+title: "All Projects"
 permalink: /projects/
+bodyClass: projects-page
+description: "Complete list of all works and projects."
 ---
 
+<section class="project-shell">
+  <div class="projects-list-wrap">
+    <ul class="projects-right-list">
+      {% for project in collections.projects %}
+        <li class="projects-right-item">
+          <a href="{{ project.url }}" class="projects-right-link">{{ project.data.title }} <span class="projects-right-year">({{ project.data.year }})</span></a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
 
-<section class="projects-list" aria-label="All projects">
-  <ul class="diary-list">
-    {% for project in collections.projects | reverse %}
-    <li class="diary-list__item project-list-item" data-category="{{ project.data.category | lower }}">
-      <div class="diary-list__meta">
-        {{ project.data.year }}
-      </div>
-      <h2 class="diary-list__title">
-        <a href="{{ project.url }}">{{ project.data.title }}</a>
-      </h2>
-      {% if project.data.category %}
-      <span class="project__category-tag">{{ project.data.category | upper }}</span>
-      {% endif %}
-    </li>
-    {% else %}
-    <li class="projects-empty">No projects yet. Add <code>.md</code> files to <code>src/_projects/</code>.</li>
-    {% endfor %}
-  </ul>
+  <footer class="project-dock" aria-label="Page navigation">
+    <div class="project-dock__inner">
+      <p class="baseline-stream">
+        {% include "dock-links.njk" %}
+      </p>
+    </div>
+  </footer>
 </section>

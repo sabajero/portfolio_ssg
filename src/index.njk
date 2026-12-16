@@ -1,61 +1,82 @@
 ---
+pagination:
+  data: i18n.languages
+  size: 1
+  alias: locale
+permalink: "{{ locale.url }}"
 layout: base.njk
-title: false
-permalink: /home/
-bodyClass: home
-description: "Artist portfolio — Jerónimo Gutiérrez Balanta"
+bodyClass: landing
+eleventyComputed:
+  pageLang: "{{ locale.code }}"
+  title: false
+  description: "{{ site.description }}"
 ---
 
-<!-- Animation canvas — receives JS canvas/WebGL scene -->
-<div id="canvas-container" aria-hidden="true">
-  <canvas id="portfolio-canvas"></canvas>
-</div>
+<div class="baseline-screen">
+  {# ── Bottom-anchored Baseline Element (no scrolling) ── #}
+  <nav class="baseline-index" aria-label="Portfolio index">
+    <p class="baseline-stream">
+      {# ── GREEN: Identity & Core ── #}
+      <span class="bl-item">
+        <span class="bl-name" tabindex="0">
+          <span class="bl-name__slot">
+            <span class="bl-name__default">{{ locale.name_label }}</span>
+            <span class="bl-name__hover" aria-hidden="true">@sabajero</span>
+          </span><span class="dot dot--green" aria-hidden="true"></span>
+        </span>
+        <span class="bl-desc">{{ locale.name_desc }}</span>
+      </span>
 
-<div class="home-ui">
+      <span class="bl-item">
+        <a href="{{ locale.url }}" class="bl-link">{{ locale.home_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--green" aria-hidden="true"></span></a>
+        <span class="bl-desc">{{ locale.home_desc }}</span>
+      </span>
 
-  <!-- / NAME -->
-  <h1 class="home-ui__name" style="color: rgba(138, 125, 111, 0.821);">{{ site.title }}</h1>
+      <span class="bl-item">
+        <a href="/about/" class="bl-link">{{ locale.about_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--green" aria-hidden="true"></span></a>
+        <span class="bl-desc">{{ locale.about_desc }}</span>
+      </span>
 
-  <!-- // NAV: primary left, secondary right -->
-  <nav class="home-ui__nav" aria-label="Main navigation">
-    <div class="home-ui__nav-group">
-      <a href="/cv/">CV</a>
-      <div class="home-ui__dropdown">
-        <a href="/projects/" class="home-ui__dropdown-toggle" id="projects-toggle" aria-expanded="false"
-          aria-controls="projects-menu">
-          PROJECTS
-        </a>
-        <ul class="home-ui__dropdown-menu" id="projects-menu">
-          {% for project in collections.projects | reverse %}
-          <li>
-            <a href="{{ project.url }}">{{ project.data.title }}</a>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-      <a href="/about/">ABOUT</a>
-    </div>
-    <div class="home-ui__nav-group home-ui__nav-group--secondary">
-      <a href="{{ site.instagram }}" target="_blank" rel="noopener">IG</a>
-      <a href="/diary/">diary</a>
-      <a href="/contact/">CONTACT</a>
-    </div>
+      <span class="bl-item">
+        <span class="bl-contact" tabindex="0">
+          <span class="bl-contact__menu" aria-label="Contact links">
+            <a href="{{ site.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:{{ site.email }}">Email</a>
+          </span>
+          <span class="bl-contact__trigger">{{ locale.contact_label }}<span class="dot dot--green" aria-hidden="true"></span></span>
+        </span>
+        <span class="bl-desc">{{ locale.contact_desc }}</span>
+      </span>
+
+      {# ── YELLOW: Main Showcased Projects + Year ── #}
+      {% for project in collections.mainProjects %}
+      {% set pDesc = locale.project_descs[project.data.title] or (project.data.description | shortDesc(72)) %}
+      <span class="bl-item">
+        <a href="{{ project.url }}" class="bl-link">{{ project.data.title }} <span class="bl-year">{{ project.data.year }}</span><span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--yellow" aria-hidden="true"></span></a>
+        {% if pDesc %}<span class="bl-desc">{{ pDesc }}</span>{% endif %}
+      </span>
+      {% endfor %}
+
+      {# ── ALL PROJECTS (green text + 3-dot red wave) ── #}
+      <span class="bl-item">
+        <a href="/projects/" class="bl-link bl-link--all">{{ locale.all_projects_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot-wave" aria-hidden="true"><span></span><span></span><span></span></span></a>
+        <span class="bl-desc">{{ locale.all_projects_desc }}</span>
+      </span>
+
+      {# ── BLOG ── #}
+      <span class="bl-item">
+        <a href="/blog/" class="bl-link">{{ locale.blog_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--red" aria-hidden="true"></span></a>
+        <span class="bl-desc">{{ locale.blog_desc }}</span>
+      </span>
+
+      {# ── LANGUAGES (red dot separator only, active always square lime) ── #}
+      <span class="bl-item bl-item--lang" role="group" aria-label="Language">
+        <span class="dot dot--red bl-lang-sep" aria-hidden="true"></span>
+        {% for l in i18n.languages %}
+        <a href="{{ l.url }}" class="bl-lang-link{% if l.code == locale.code %} is-active{% endif %}" hreflang="{{ l.code }}">{{ l.label }}</a>
+        {% endfor %}
+      </span>
+    </p>
   </nav>
-
-  <!-- /// LOCATION -->
-  <p class="home-ui__location">Cali (CO) ↔ Bremen (DE)</p>
-
-  <!-- //// BIO — left half only -->
-  <p class="home-ui__bio">
-    I'm an artist-researcher and designer that love to create stories, characters, worlds.
-    I work around labor and interfaces, comic, political violence and of course usually commercial stuff.
-    I like climbing and running. Lately I develop websites and learn about coffee.
-  </p>
-
-  <!-- //// FOOTER — static bottom bar -->
-  <footer class="home-ui__footer">
-    <button class="home-ui__footer-btn" id="btn-ai-mode"></button>
-    <button class="home-ui__footer-btn" id="btn-zen"></button>
-  </footer>
-
 </div>

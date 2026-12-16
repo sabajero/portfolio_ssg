@@ -26,7 +26,7 @@ Published book with the Javeriana University with all Visual Thinking: [Las cien
 ### (2022) OEM – Oxfam Colombia
 Visual Thinking (Visual Reporting) live for the women's meetings of the project funded by Adelante2 and also the panels of the Feminist Economy Roundtable.
 
-![OEM](/assets/images/projects/2020_VISUAL/OEM.webp)
+![OEM](/assets/images/projects/2020_VISUAL/oem.webp)
 ![oem2](/assets/images/projects/2020_VISUAL/oem2.webp)
 *Santiago de Cali, September 14, 16 and 18, 2022, Hotel Dan Carlton, Cali.*
 

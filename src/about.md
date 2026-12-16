@@ -1,6 +1,7 @@
 ---
 layout: page.njk
-title: "* * *"
+title: "About"
+navTitle: "About"
 bodyClass: page-about
 description: "About Jerónimo Gutiérrez Balanta"
 ---

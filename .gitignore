@@ -1,5 +1,6 @@
 node_modules/
 _site/
+_archive_unused/
 .DS_Store
 .env
 *.log

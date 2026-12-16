@@ -1,10 +1,42 @@
 ---
 layout: base.njk
-bodyClass: project-page
 ---
 
-<article class="project">
-    <div class="project__body">
+<article class="project-shell">
+  <section class="page-wrap project-content-section">
+    {% if bodyClass == 'page-about' %}
+      <div class="about-grid">
+        <div class="prose">
+          {{ content | safe }}
+        </div>
+        <figure>
+          <img src="/assets/images/jero2.webp" alt="{{ site.title }}" class="about-portrait" loading="eager" decoding="async" />
+        </figure>
+      </div>
+
+      {% for p in collections.all %}
+        {% if p.fileSlug == 'cv' %}
+          <section class="cv-section-block prose" aria-label="Curriculum Vitae">
+            <h1>CV</h1>
+            {{ p.templateContent | safe }}
+          </section>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <div class="prose">
         {{ content | safe }}
+      </div>
+    {% endif %}
+  </section>
+
+  <footer class="project-dock" aria-label="Page navigation">
+    <div class="project-dock__inner">
+      <p class="baseline-stream">
+        <span class="bl-item">
+          <span class="bl-title-static">{{ title }}<span class="dot dot--green" aria-hidden="true"></span></span>
+        </span>
+        {% include "dock-links.njk" %}
+      </p>
     </div>
+  </footer>
 </article>
