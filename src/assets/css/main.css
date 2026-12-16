@@ -271,7 +271,8 @@ body.landing .site-main {
 }
 
 .bl-name:hover,
-.bl-name:focus-visible {
+.bl-name:focus-visible,
+.bl-name.is-active {
   background-color: var(--highlight);
   padding-right: 1.4em;
 }
@@ -804,6 +805,23 @@ body.landing .site-main {
 
   .about-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Taller bottom blur gradient on mobile so it reaches higher above the Element */
+  .project-dock {
+    padding-top: clamp(6rem, 15vh, 9.5rem);
+  }
+
+  .project-dock::before {
+    background: linear-gradient(
+      to top,
+      rgba(217, 223, 220, 0.97) 0%,
+      rgba(217, 223, 220, 0.88) 58%,
+      rgba(217, 223, 220, 0.42) 82%,
+      rgba(217, 223, 220, 0) 100%
+    );
+    mask-image: linear-gradient(to top, #000 66%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, #000 66%, transparent 100%);
   }
 }
 
