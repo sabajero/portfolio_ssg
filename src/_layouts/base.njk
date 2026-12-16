@@ -16,6 +16,9 @@
   {% if cover_image %}<meta property="og:image" content="{{ site.url }}{{ cover_image }}" />{% endif %}
 
   <link rel="stylesheet" href="/assets/css/main.css" />
+  {% if bodyClass == 'landing' %}
+  <link rel="stylesheet" href="/assets/scooter/scooter.css" />
+  {% endif %}
 </head>
 <body class="{{ bodyClass | default('') }}">
   {% if bodyClass != 'landing' %}
@@ -25,5 +28,7 @@
   <main id="main-content" class="site-main">
     {{ content | safe }}
   </main>
+
+  <script src="/assets/js/name-scramble.js" defer></script>
 </body>
 </html>

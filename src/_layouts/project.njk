@@ -32,15 +32,9 @@ bodyClass: project-page
     <div class="project-dock__inner">
       <p class="baseline-stream">
         <span class="bl-item">
-          <span class="bl-title-static">{{ title }} <span class="bl-year">{{ year }}</span><span class="bl-ret" aria-hidden="true">↵</span>{% if featured %}<span class="dot dot--yellow" aria-hidden="true"></span>{% else %}<span class="dot dot--red" aria-hidden="true"></span>{% endif %}</span>
+          <span class="bl-title-static">{{ title }} <span class="bl-year">{{ year }}</span><span class="bl-ret" aria-hidden="true">↵</span></span>
           {% if description %}<span class="bl-desc">{{ description | mdLinks | safe }}</span>{% endif %}
         </span>
-
-        {% if categories and categories.length > 0 %}
-          <span class="bl-item">
-            <span class="bl-title-static">{{ categories | join(' ') }}{% if featured %}<span class="dot dot--yellow" aria-hidden="true"></span>{% else %}<span class="dot dot--red" aria-hidden="true"></span>{% endif %}</span>
-          </span>
-        {% endif %}
 
         {% include "dock-links.njk" %}
       </p>

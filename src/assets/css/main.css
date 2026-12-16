@@ -11,11 +11,9 @@
   --ink-muted: rgba(13, 13, 13, 0.38);
   --ink-soft: rgba(13, 13, 13, 0.58);
 
-  /* Signal hierarchy palette */
-  --dot-green: #14c466;
-  --green-text: #0b9448;
-  --dot-yellow: #eab308;
+  /* Accent palette */
   --dot-red: #f02828;
+  --purple-text: #7c4dff;
   --highlight: #E7F336;
 
   /* Single font + single uniform size everywhere */
@@ -93,22 +91,6 @@ input {
   outline-offset: 2px;
 }
 
-/* ── Signal Dots (steady circle, hierarchy only) ────────── */
-.dot {
-  display: inline-block;
-  width: 0.46em;
-  height: 0.46em;
-  border-radius: 999px;
-  vertical-align: middle;
-  transform: translateY(-0.08em);
-  margin-left: 0.24em;
-  flex-shrink: 0;
-}
-
-.dot--green  { background: var(--dot-green); }
-.dot--yellow { background: var(--dot-yellow); }
-.dot--red    { background: var(--dot-red); }
-
 /* ── 3-Dot Red Wave Animation (All Projects) ────────────── */
 .dot-wave {
   display: inline-flex;
@@ -144,6 +126,35 @@ input {
   30% {
     transform: translateY(-0.28em);
     opacity: 1;
+  }
+}
+
+/* ── Blog <<< Lavender Flicker Animation ────────────────── */
+.blog-chevrons {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.22em;
+  font-size: 0.8em;
+  letter-spacing: -0.06em;
+  vertical-align: baseline;
+}
+
+.blog-chevrons span {
+  color: rgba(124, 77, 255, 0.26);
+  animation: lavenderFlicker 1.2s ease-in-out infinite;
+}
+
+/* Pulse right-to-left following the <<< direction */
+.blog-chevrons span:nth-child(3) { animation-delay: 0s; }
+.blog-chevrons span:nth-child(2) { animation-delay: 0.2s; }
+.blog-chevrons span:nth-child(1) { animation-delay: 0.4s; }
+
+@keyframes lavenderFlicker {
+  0%, 100% {
+    color: rgba(124, 77, 255, 0.24);
+  }
+  40% {
+    color: var(--purple-text);
   }
 }
 
@@ -188,16 +199,15 @@ body.landing .site-main {
   margin-right: 0.4em;
 }
 
-/* ── Interactive Pill Links (#E7F336 right-push, text stays static) ── */
+/* ── Interactive Pill Links (#E7F336 right-push, optically flush left) ── */
 .bl-link {
   display: inline;
   color: var(--ink);
   font-weight: 500;
-  padding: 0.06em 0.42em 0.08em 0.42em;
+  padding: 0.06em 0.42em 0.08em 0.38em;
+  margin-left: -0.38em;
   border-radius: 999px;
   background-color: transparent;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
   transition:
     padding-right 340ms var(--ease-elastic),
     background-color 140ms ease;
@@ -210,20 +220,28 @@ body.landing .site-main {
   padding-right: 1.75em;
 }
 
-/* All Projects: always green text */
+/* All Projects: bright red text */
 .bl-link--all,
 .bl-link--all:hover,
 .bl-link--all:focus-visible {
-  color: var(--green-text);
+  color: var(--dot-red);
 }
 
-/* ── Name (non-link, swaps to @sabajero on hover with zero jitter) ── */
+/* Blog: purple text */
+.bl-link--blog,
+.bl-link--blog:hover,
+.bl-link--blog:focus-visible {
+  color: var(--purple-text);
+}
+
+/* ── Name (non-link, optically flush left, swaps nicknames on hover) ── */
 .bl-name {
   display: inline-flex;
   align-items: baseline;
   color: var(--ink);
   font-weight: 500;
-  padding: 0.06em 0.42em 0.08em 0.42em;
+  padding: 0.06em 0.42em 0.08em 0.38em;
+  margin-left: -0.38em;
   border-radius: 999px;
   cursor: default;
   vertical-align: baseline;
@@ -237,31 +255,25 @@ body.landing .site-main {
   align-items: baseline;
 }
 
-.bl-name__default,
-.bl-name__hover {
+.bl-name__ghost,
+.bl-name__display {
   grid-area: 1 / 1;
   white-space: nowrap;
-  transition: opacity 180ms ease;
 }
 
-.bl-name__hover {
-  opacity: 0;
+.bl-name__ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bl-name__display.is-nickname {
+  font-style: italic;
 }
 
 .bl-name:hover,
 .bl-name:focus-visible {
   background-color: var(--highlight);
   padding-right: 1.4em;
-}
-
-.bl-name:hover .bl-name__default,
-.bl-name:focus-visible .bl-name__default {
-  opacity: 0;
-}
-
-.bl-name:hover .bl-name__hover,
-.bl-name:focus-visible .bl-name__hover {
-  opacity: 1;
 }
 
 /* ── Contact Interactive Pill (expands right + grows UPWARD) ── */
@@ -278,7 +290,8 @@ body.landing .site-main {
   display: inline-block;
   color: var(--ink);
   font-weight: 500;
-  padding: 0.06em 0.42em 0.08em 0.42em;
+  padding: 0.06em 0.42em 0.08em 0.38em;
+  margin-left: -0.38em;
   border-radius: 999px;
   background-color: transparent;
   cursor: pointer;
@@ -290,7 +303,7 @@ body.landing .site-main {
 
 .bl-contact__menu {
   position: absolute;
-  left: 0;
+  left: -0.38em;
   bottom: calc(100% - 0.38em);
   z-index: 1;
   min-width: 100%;
@@ -382,18 +395,17 @@ body.landing .site-main {
   font-weight: 500;
 }
 
-/* ── Language Selector (red dot only + ALWAYS square #E7F336 active) ── */
-.bl-lang-sep {
-  margin-left: 0.1em;
-  margin-right: 0.38em;
+/* ── Language Selector (black active, #E7F336 square on hover) ── */
+.bl-item--lang {
+  margin-left: 0.15em;
 }
 
 .bl-lang-link {
   display: inline-block;
   color: var(--ink-muted);
   font-weight: 400;
-  padding: 0.06em 0.34em;
-  margin-right: 0.12em;
+  padding: 0.04em 0.18em;
+  margin-right: 0.04em;
   border-radius: 0;
   transition:
     background-color 140ms ease,
@@ -403,8 +415,6 @@ body.landing .site-main {
 .bl-lang-link.is-active {
   color: var(--ink);
   font-weight: 500;
-  background-color: var(--highlight);
-  border-radius: 0;
 }
 
 .bl-lang-link:hover,

@@ -13,27 +13,33 @@ eleventyComputed:
 ---
 
 <div class="baseline-screen">
+  {# ── Interactive 3D Scooter Totem (horizontal oval, blends into #d9dfdc) ── #}
+  <div class="scooter-stage">
+    <div class="scooter-oval" id="scooter-oval" role="button" tabindex="0" aria-label="Scooter totem — click to scatter">
+      <canvas class="scooter-canvas" id="scooter-canvas"></canvas>
+    </div>
+  </div>
+
   {# ── Bottom-anchored Baseline Element (no scrolling) ── #}
   <nav class="baseline-index" aria-label="Portfolio index">
     <p class="baseline-stream">
-      {# ── GREEN: Identity & Core ── #}
       <span class="bl-item">
         <span class="bl-name" tabindex="0">
           <span class="bl-name__slot">
-            <span class="bl-name__default">{{ locale.name_label }}</span>
-            <span class="bl-name__hover" aria-hidden="true">@sabajero</span>
-          </span><span class="dot dot--green" aria-hidden="true"></span>
+            <span class="bl-name__ghost" aria-hidden="true">{{ locale.name_label }}</span>
+            <span class="bl-name__display" data-original="{{ locale.name_label }}">{{ locale.name_label }}</span>
+          </span>
         </span>
         <span class="bl-desc">{{ locale.name_desc }}</span>
       </span>
 
       <span class="bl-item">
-        <a href="{{ locale.url }}" class="bl-link">{{ locale.home_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--green" aria-hidden="true"></span></a>
+        <a href="{{ locale.url }}" class="bl-link">{{ locale.home_label }}<span class="bl-ret" aria-hidden="true">↵</span></a>
         <span class="bl-desc">{{ locale.home_desc }}</span>
       </span>
 
       <span class="bl-item">
-        <a href="/about/" class="bl-link">{{ locale.about_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--green" aria-hidden="true"></span></a>
+        <a href="/about/" class="bl-link">{{ locale.about_label }}<span class="bl-ret" aria-hidden="true">↵</span></a>
         <span class="bl-desc">{{ locale.about_desc }}</span>
       </span>
 
@@ -44,39 +50,34 @@ eleventyComputed:
             <a href="{{ site.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="mailto:{{ site.email }}">Email</a>
           </span>
-          <span class="bl-contact__trigger">{{ locale.contact_label }}<span class="dot dot--green" aria-hidden="true"></span></span>
+          <span class="bl-contact__trigger">{{ locale.contact_label }}</span>
         </span>
         <span class="bl-desc">{{ locale.contact_desc }}</span>
       </span>
 
-      {# ── YELLOW: Main Showcased Projects + Year ── #}
       {% for project in collections.mainProjects %}
       {% set pDesc = locale.project_descs[project.data.title] or (project.data.description | shortDesc(72)) %}
       <span class="bl-item">
-        <a href="{{ project.url }}" class="bl-link">{{ project.data.title }} <span class="bl-year">{{ project.data.year }}</span><span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--yellow" aria-hidden="true"></span></a>
+        <a href="{{ project.url }}" class="bl-link">{{ project.data.title }} <span class="bl-year">{{ project.data.year }}</span><span class="bl-ret" aria-hidden="true">↵</span></a>
         {% if pDesc %}<span class="bl-desc">{{ pDesc }}</span>{% endif %}
       </span>
       {% endfor %}
 
-      {# ── ALL PROJECTS (green text + 3-dot red wave) ── #}
       <span class="bl-item">
         <a href="/projects/" class="bl-link bl-link--all">{{ locale.all_projects_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot-wave" aria-hidden="true"><span></span><span></span><span></span></span></a>
         <span class="bl-desc">{{ locale.all_projects_desc }}</span>
       </span>
 
-      {# ── BLOG ── #}
       <span class="bl-item">
-        <a href="/blog/" class="bl-link">{{ locale.blog_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="dot dot--red" aria-hidden="true"></span></a>
+        <a href="/blog/" class="bl-link bl-link--blog">{{ locale.blog_label }}<span class="bl-ret" aria-hidden="true">↵</span><span class="blog-chevrons" aria-hidden="true"><span>&lt;</span><span>&lt;</span><span>&lt;</span></span></a>
         <span class="bl-desc">{{ locale.blog_desc }}</span>
       </span>
 
-      {# ── LANGUAGES (red dot separator only, active always square lime) ── #}
       <span class="bl-item bl-item--lang" role="group" aria-label="Language">
-        <span class="dot dot--red bl-lang-sep" aria-hidden="true"></span>
-        {% for l in i18n.languages %}
-        <a href="{{ l.url }}" class="bl-lang-link{% if l.code == locale.code %} is-active{% endif %}" hreflang="{{ l.code }}">{{ l.label }}</a>
-        {% endfor %}
+        {%- for l in i18n.languages -%}<a href="{{ l.url }}" class="bl-lang-link{% if l.code == locale.code %} is-active{% endif %}" hreflang="{{ l.code }}">{{ l.label }}</a>{%- endfor -%}
       </span>
     </p>
   </nav>
 </div>
+
+<script type="module" src="/assets/scooter/scooter-totem.js"></script>
