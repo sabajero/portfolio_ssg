@@ -30,7 +30,8 @@ function initScooterTotem(canvasEl, containerEl) {
   const COLOR_ACCENT = 0x2e333d;
   const COLOR_BATTERY = 0x0055ff; // Windows BSOD blue
   const COLOR_SPARK = 0xffffff;
-  const COLOR_LED = 0xffffff; // glowing white status ring
+  const COLOR_LED = 0xffffff; // white status ring + glow halo
+  const GLOW_SIZE = 0.3;      // tight halo radius around the LED ring
 
   const BROKEN_STATES = [
     "BENT_HANDLEBAR",
@@ -104,6 +105,35 @@ function initScooterTotem(canvasEl, containerEl) {
   const MAT_BATTERY = new THREE.MeshBasicMaterial({ color: COLOR_BATTERY });
   const MAT_SPARK = new THREE.MeshBasicMaterial({ color: COLOR_SPARK });
 
+  // Soft radial glow halo texture auto-tinted to COLOR_LED (works cleanly on #d9dfdc)
+  function makeGlowTexture(hexColor) {
+    const size = 128;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
+    const col = new THREE.Color(hexColor);
+    const r = Math.round(col.r * 255);
+    const g = Math.round(col.g * 255);
+    const b = Math.round(col.b * 255);
+    const cr = Math.min(255, Math.round(r + (255 - r) * 0.65));
+    const cg = Math.min(255, Math.round(g + (255 - g) * 0.65));
+    const cb = Math.min(255, Math.round(b + (255 - b) * 0.65));
+
+    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0.0, `rgba(${cr}, ${cg}, ${cb}, 0.95)`);
+    grad.addColorStop(0.24, `rgba(${r}, ${g}, ${b}, 0.85)`);
+    grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, 0.32)`);
+    grad.addColorStop(1.0, `rgba(${r}, ${g}, ${b}, 0.0)`);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  const ledGlowTexture = makeGlowTexture(COLOR_LED);
+
   function randRange(min, max) {
     return min + Math.random() * (max - min);
   }
@@ -152,6 +182,16 @@ function initScooterTotem(canvasEl, containerEl) {
     const statusRing = new THREE.Mesh(GEO.statusRing, ledMat);
     statusRing.position.set(0, 0.27, 0);
     stem.add(statusRing);
+
+    const glowMat = new THREE.SpriteMaterial({
+      map: ledGlowTexture,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+    });
+    const ledGlow = new THREE.Sprite(glowMat);
+    ledGlow.scale.setScalar(GLOW_SIZE);
+    statusRing.add(ledGlow);
 
     const battery = new THREE.Mesh(GEO.battery, MAT_BATTERY);
     battery.position.set(0, 0.104, 0.086);
@@ -213,6 +253,8 @@ function initScooterTotem(canvasEl, containerEl) {
       sparkFx,
       statusRing,
       ledMat,
+      ledGlow,
+      glowMat,
       config,
       baseVisualPos: visualRoot.position.clone(),
       baseVisualRot: visualRoot.rotation.clone(),
@@ -367,11 +409,11 @@ function initScooterTotem(canvasEl, containerEl) {
       const config = existingConfigs
         ? existingConfigs[idx]
         : {
-            primaryColor: COLOR_PRIMARY,
-            brokenState: BROKEN_STATES[idx % BROKEN_STATES.length],
-            sideSign: idx % 2 === 0 ? 1 : -1,
-            missingFront: idx % 3 !== 0,
-          };
+          primaryColor: COLOR_PRIMARY,
+          brokenState: BROKEN_STATES[idx % BROKEN_STATES.length],
+          sideSign: idx % 2 === 0 ? 1 : -1,
+          missingFront: idx % 3 !== 0,
+        };
 
       const pivot = new THREE.Group();
       stackRoot.add(pivot);
@@ -461,12 +503,13 @@ function initScooterTotem(canvasEl, containerEl) {
   const ledBaseColor = new THREE.Color(COLOR_LED);
 
   function updateScooterEffects(scooter, dt, awake) {
-    // Glowing green status LED breathing / wake pulse
+    // Glowing status LED + radial halo breathing / wake pulse
     scooter.ledPhase = (scooter.ledPhase + dt * 1.9) % TAU;
-    const level = awake
-      ? 1.0
-      : 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(scooter.ledPhase));
+    const breath = 0.5 + 0.5 * Math.sin(scooter.ledPhase);
+    const level = awake ? 1.0 : 0.65 + 0.35 * breath;
     scooter.ledMat.color.copy(ledBaseColor).multiplyScalar(level);
+    scooter.glowMat.opacity = awake ? 1.0 : 0.42 + 0.52 * breath;
+    scooter.ledGlow.scale.setScalar(GLOW_SIZE * (awake ? 1.32 : 0.78 + 0.32 * breath));
 
     // Sputtering spark flicker
     if (scooter.config.brokenState === "SPUTTERING_TILT") {

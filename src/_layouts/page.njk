@@ -5,13 +5,12 @@ layout: base.njk
 <article class="project-shell">
   <section class="page-wrap project-content-section">
     {% if bodyClass == 'page-about' %}
-      <div class="about-grid">
-        <div class="prose">
-          {{ content | safe }}
-        </div>
-        <figure>
-          <img src="/assets/images/jero2.webp" alt="{{ site.title }}" class="about-portrait" loading="eager" decoding="async" />
-        </figure>
+      <figure class="about-portrait-wrap">
+        <img src="/assets/images/jero2.webp" alt="{{ site.title }}" class="about-portrait" loading="eager" decoding="async" />
+      </figure>
+
+      <div class="prose">
+        {{ content | safe }}
       </div>
 
       {% for p in collections.all %}

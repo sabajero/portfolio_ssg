@@ -501,7 +501,7 @@ a.bl-lang-link:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   ALL PROJECTS PAGE — RIGHT-JUSTIFIED LIST (Title (Year))
+   ALL PROJECTS PAGE — LEFT-JUSTIFIED LIST (Title (Year))
    ═══════════════════════════════════════════════════════════ */
 .projects-list-wrap {
   width: 100%;
@@ -511,15 +511,15 @@ a.bl-lang-link:focus-visible {
 .projects-right-list {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
+  align-items: flex-start;
+  text-align: left;
   gap: 0.2em;
 }
 
 .projects-right-item {
   width: 100%;
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .projects-right-link {
@@ -527,16 +527,17 @@ a.bl-lang-link:focus-visible {
   color: var(--ink);
   font-weight: 500;
   padding: 0.14em 0.55em;
+  margin-left: -0.55em;
   border-radius: 999px;
   transition:
-    padding-left 320ms var(--ease-elastic),
+    padding-right 320ms var(--ease-elastic),
     background-color 140ms ease;
 }
 
 .projects-right-link:hover,
 .projects-right-link:focus-visible {
   background-color: var(--highlight);
-  padding-left: 1.65em;
+  padding-right: 1.65em;
 }
 
 .projects-right-year {
@@ -712,12 +713,11 @@ a.bl-lang-link:focus-visible {
   background: var(--bg-elevated);
 }
 
-/* ── About + CV Split ─────────────────────────────────────── */
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
-  gap: 2.5rem;
-  align-items: start;
+/* ── About Portrait (centered first) + CV ─────────────────── */
+.about-portrait-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
 }
 
 .about-portrait {

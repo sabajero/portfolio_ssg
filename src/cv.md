@@ -8,7 +8,7 @@ description: "Curriculum Vitae of Jerónimo Gutiérrez Balanta"
 
 ## Education
 
-* <span class="project__meta" style="font-style: italic; color: #8153ff;">2024 - 2026 (On Going)</span> — **Master Digital Media**, Hochschule für Künste Bremen.
+* <span class="project__meta" style="font-style: italic; color: #8153ff;">(On Going)</span> — **Master Digital Media**, Hochschule für Künste Bremen.
 * <span class="project__meta" style="font-style: italic;">2016 - 2022</span> — **Bachelor of Visual Arts**, Universidad del Valle, Cali, Colombia. Meritorious Thesis Work - Average: 4.5.
 * <span class="project__meta" style="font-style: italic;">2014 - 2016</span> — **Technical School Certificate**, SENA / Comfandi El Prado: Maintenance of consumer audio and video equipment.
 
@@ -30,10 +30,3 @@ description: "Curriculum Vitae of Jerónimo Gutiérrez Balanta"
 * <span class="project__meta" style="font-style: italic;">May 2020 - Sep 2021 (Remote)</span> — **Graphic Designer & Visual Designer**, Universidad Javeriana Cali. Designed an infographic and workbook for the 'Women Coffee Farmers Empowerment Project' (AMUCC, Fundación WWB). Executed over 30 live visual thinking sessions for academic webinars (Economics, Accounting, Marketing) during the pandemic.
 * <span class="project__meta" style="font-style: italic;">2019</span> — **Graphic Designer & Office Support**, Universidad del Valle, Disability and Inclusion Project. Designed graphic materials, event advertising, posters, banners, and managed social media, photography, and video of activities.
 
-## Languages
-
-* **Spanish** — Native / **English** — Advanced IELTS Academic 7.5 / **German** — Completed Goethe B1.2
-
-## Skillset
-
-* **Critical Thinking** / **Adobe Suite / Figma** (Advanced) / **Visual Thinking** / **Website Builder** (Astro, C++, Java, Three.js) / **UX Research, UI Design** / **AI Prompting, API Usage**

@@ -1,17 +1,16 @@
 ---
 layout: project.njk
-title: "Oscillations~"
+title: "Oscillations~ Festival"
 year: 2026
 status: Finished
 featured: true
-description: "Visual identity and design system for the 2026 Digital Media Graduation Festival at HfK Bremen. The visual concept utilizes custom generative patterns based on water undulations for local Risograph printing. Official event info can be found on the [HfK Bremen Website](https://www.hfk-bremen.de/de/veranstaltungen/oscillations-digital-media-graduation-festival/17174). Check out the festival website at [oscillations.digitalmedia-bremen.de](https://oscillations.digitalmedia-bremen.de)."
+description: "Visual identity and design system for the 2026 Digital Media Graduation Festival at HfK Bremen. Inspired by water drops I created these ripples. Also developed the website for the event: [HfK Bremen Website](https://www.hfk-bremen.de/de/veranstaltungen/oscillations-digital-media-graduation-festival/17174). Check out the festival website at [oscillations.digitalmedia-bremen.de](https://oscillations.digitalmedia-bremen.de)."
 categories:
   - "Design"
   - "Freelance"
 ---
 
 ![Oscillations Visual Identity Poster](/assets/images/projects/2026_OSCILLATIONS/OSC1.webp)
-
 
 ![Oscillations Door](/assets/images/projects/2026_OSCILLATIONS/door.webp)
 

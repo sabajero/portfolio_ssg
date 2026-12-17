@@ -1,7 +1,7 @@
 ---
-title: "On slowness and the act of drawing"
-date: 2026-06-01
-description: "Charcoal studies in Bremen and resisting screen speed through drawing."
+title: "Master thesis Log 1"
+date: 2026-10-31
+description: "Master thesis Log 1"
 ---
 
 There is something in the slowness of drawing that resists the speed of everything else. I have been thinking a lot about this lately, sitting in the studio in Bremen with a pile of paper and no particular deadline. Drawing takes time — not just the hours of making marks, but the time of looking, of not-yet-knowing what you are looking at. It is a form of attention that the screen does not easily teach.

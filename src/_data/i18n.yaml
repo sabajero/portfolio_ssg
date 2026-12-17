@@ -16,7 +16,7 @@ languages:
     blog_label: "blog"
     blog_desc: "Occasionally I write about my process, what I'm working on and my thoughts"
     project_descs:
-      "Oscillations~": "Visual System and identity for the Graduation Festival in HfK Bremen"
+      "Oscillations~ Festival": "Visual System and identity for the Graduation Festival in HfK Bremen"
       "DM Hochschultage": "Graphic and web design for Digital Media HfK Bremen"
       "Alma Corp": "Outsourcing and post-capitalist imaginaries: sound design, zine and writing"
       "Aura Coffee Company": "Audio essay on finding the voice of my great aunt, labor and 1960s coffee factories."
@@ -40,7 +40,7 @@ languages:
     blog_label: "blog"
     blog_desc: "De vez en cuando escribo sobre mi proceso, en qué estoy trabajando y mis ideas"
     project_descs:
-      "Oscillations~": "Sistema visual e identidad para el Festival de Grado de la HfK Bremen"
+      "Oscillations~ Festival": "Sistema visual e identidad para el Festival de Grado de la HfK Bremen"
       "DM Hochschultage": "Diseño gráfico y web para Digital Media HfK Bremen"
       "Alma Corp": "Tercerización e imaginarios postcapitalistas: diseño sonoro, fanzine y escritura"
       "Aura Coffee Company": "Ensayo sonoro sobre encontrar la voz de mi tía abuela, el trabajo y las fábricas de café de los años 60."
@@ -64,7 +64,7 @@ languages:
     blog_label: "blog"
     blog_desc: "Gelegentlich schreibe ich über meinen Prozess, woran ich arbeite und meine Gedanken"
     project_descs:
-      "Oscillations~": "Visuelles System und Identität für das Abschlussfestival an der HfK Bremen"
+      "Oscillations~ Festival": "Visuelles System und Identität für das Abschlussfestival an der HfK Bremen"
       "DM Hochschultage": "Grafik- und Webdesign für Digital Media HfK Bremen"
       "Alma Corp": "Outsourcing und postkapitalistische Vorstellungen: Sounddesign, Zine und Text"
       "Aura Coffee Company": "Audio-Essay über die Stimme meiner Großtante, Arbeit und Kaffeefabriken der 1960er."
@@ -88,7 +88,7 @@ languages:
     blog_label: "博客"
     blog_desc: "偶尔写写我的创作过程、正在做的项目和随想"
     project_descs:
-      "Oscillations~": "不来梅艺术学院毕业展的视觉系统与品牌识别"
+      "Oscillations~ Festival": "不来梅艺术学院毕业展的视觉系统与品牌识别"
       "DM Hochschultage": "不来梅艺术学院数字媒体专业的平面与网页设计"
       "Alma Corp": "外包与后资本主义想象：声音设计、独立杂志与写作"
       "Aura Coffee Company": "关于寻找曾姨祖母的声音、劳动与六十年代咖啡工厂的声音散文。"
@@ -112,7 +112,7 @@ languages:
     blog_label: "블로그"
     blog_desc: "가끔 작업 과정과 진행 중인 프로젝트, 생각들을 적습니다"
     project_descs:
-      "Oscillations~": "브레멘 예술대학 졸업 페스티벌을 위한 비주얼 시스템과 아이덴티티"
+      "Oscillations~ Festival": "브레멘 예술대학 졸업 페스티벌을 위한 비주얼 시스템과 아이덴티티"
       "DM Hochschultage": "브레멘 예술대학 디지털 미디어 그래픽 및 웹 디자인"
       "Alma Corp": "아웃소싱과 탈자본주의 상상력: 사운드 디자인, 진, 글쓰기"
       "Aura Coffee Company": "증조이모의 목소리를 찾아가는 과정, 노동, 1960년대 커피 공장에 관한 오디오 에세이."
