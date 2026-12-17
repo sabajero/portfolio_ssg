@@ -124,15 +124,98 @@
     if (!trigger) return;
     trigger.addEventListener("click", (e) => {
       if (!mobileQuery.matches) return;
+      e.preventDefault();
       e.stopPropagation();
       const willOpen = !contact.classList.contains("is-open");
       contacts.forEach((c) => c.classList.remove("is-open"));
-      if (willOpen) contact.classList.add("is-open");
+      if (willOpen) {
+        contact.classList.add("is-open");
+      } else if (document.activeElement && contact.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
     });
   });
-  document.addEventListener("click", (e) => {
-    contacts.forEach((c) => {
-      if (!c.contains(e.target)) c.classList.remove("is-open");
-    });
-  });
+
+  // Capture-phase outside click: closes an open Contact menu without triggering
+  // underlying landing canvas clicks (e.g. exploding scooters) on the same tap.
+  document.addEventListener(
+    "click",
+    (e) => {
+      const openContacts = contacts.filter((c) => c.classList.contains("is-open"));
+      if (!openContacts.length) return;
+      const clickedInside = openContacts.some((c) => c.contains(e.target));
+      if (!clickedInside) {
+        openContacts.forEach((c) => c.classList.remove("is-open"));
+        if (document.activeElement && document.activeElement.closest(".bl-contact")) {
+          document.activeElement.blur();
+        }
+        if (e.target && e.target.closest(".scooter-stage")) {
+          e.stopPropagation();
+        }
+      }
+    },
+    true
+  );
+
+  // Landing page only: clamp pill expansion so it stops at the screen/container border
+  // instead of ever wrapping to the next line.
+  if (isLanding) {
+    const container = document.querySelector(".baseline-index");
+    if (container) {
+      const BASE_PAD_EM = 0.42;
+
+      function clampPill(el, targetPadEm) {
+        const fontSize = parseFloat(getComputedStyle(el).fontSize) || 16;
+        const extraPx = Math.max(0, (targetPadEm - BASE_PAD_EM) * fontSize);
+        const rects = el.getClientRects();
+        if (!rects.length) return;
+        const lastRect = rects[rects.length - 1];
+        const containerRight = container.getBoundingClientRect().right;
+        const available = Math.max(0, containerRight - lastRect.right - 2);
+        const allowedExtra = Math.min(extraPx, available);
+        el.style.setProperty("--pill-expand-pad", `${(BASE_PAD_EM * fontSize + allowedExtra).toFixed(1)}px`);
+      }
+
+      function clearPill(el) {
+        el.style.removeProperty("--pill-expand-pad");
+      }
+
+      container.querySelectorAll(".bl-link").forEach((el) => {
+        el.addEventListener("mouseenter", () => clampPill(el, 1.75));
+        el.addEventListener("focus", () => clampPill(el, 1.75));
+        el.addEventListener("mouseleave", () => clearPill(el));
+        el.addEventListener("blur", () => clearPill(el));
+      });
+
+      const activeNames = Array.from(container.querySelectorAll(".bl-name"));
+      activeNames.forEach((el) => {
+        el.addEventListener("mouseenter", () => clampPill(el, 1.4));
+        el.addEventListener("focus", () => clampPill(el, 1.4));
+        el.addEventListener("mouseleave", () => clearPill(el));
+        el.addEventListener("blur", () => clearPill(el));
+        if (el.classList.contains("is-active")) clampPill(el, 1.4);
+      });
+
+      function reclampActiveNames() {
+        activeNames.forEach((el) => {
+          if (el.classList.contains("is-active")) {
+            clearPill(el);
+            requestAnimationFrame(() => clampPill(el, 1.4));
+          }
+        });
+      }
+
+      window.addEventListener("resize", reclampActiveNames);
+      window.addEventListener("orientationchange", reclampActiveNames);
+
+      container.querySelectorAll(".bl-contact").forEach((contact) => {
+        const trigger = contact.querySelector(".bl-contact__trigger");
+        if (!trigger) return;
+        contact.addEventListener("mouseenter", () => clampPill(trigger, 1.75));
+        contact.addEventListener("focusin", () => clampPill(trigger, 1.75));
+        contact.addEventListener("mouseleave", () => clearPill(trigger));
+        contact.addEventListener("focusout", () => clearPill(trigger));
+      });
+    }
+  }
 })();

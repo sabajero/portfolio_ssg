@@ -13,9 +13,7 @@ description: "Writing and notes."
         <li class="archive-row">
           <a href="{{ post.url }}" class="archive-link">
             <span class="archive-year">{{ post.date | isoDate }}</span>
-            <span class="archive-title">
-              {{ post.data.title }}<span class="bl-ret" aria-hidden="true">↵</span>
-            </span>
+            <span class="archive-title">{{ post.data.title }}</span>
             <span class="archive-desc">{{ post.data.description | default("") }}</span>
           </a>
         </li>
@@ -26,9 +24,6 @@ description: "Writing and notes."
   <footer class="project-dock" aria-label="Page navigation">
     <div class="project-dock__inner">
       <p class="baseline-stream">
-        <span class="bl-item">
-          <span class="bl-title-static">Blog</span>
-        </span>
         {% include "dock-links.njk" %}
       </p>
     </div>

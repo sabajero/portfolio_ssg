@@ -2,14 +2,12 @@
 layout: project.njk
 title: "Capricci Club Co."
 year: "2023"
-status: published
 description: "Brand design, illustration, packaging and visual identity for Capricci Club, a Colombian feminist hair care brand — product lines 'Candela y Quimera' and 'Fridha y Kahlo'."
 links:
   - label: "Capricci Club Instagram"
     url: "https://www.instagram.com/capricciclub/"
 categories:
   - "Design"
-  - "Freelance"
 ---
 
 ![cover](/assets/images/projects/2020_CAPRICCI/cover.webp)

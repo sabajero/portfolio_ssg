@@ -9,7 +9,9 @@ This folder lives outside `src/`, so Eleventy never publishes it to the live sit
 
 | Version | Date | Commit | Description |
 | :--- | :--- | :--- | :--- |
-| **v2.0 (Live)** | 2026-12-16 | `315340b` | **Current live release.** Multi-page SSG (`/` + 5 languages, `/works/<slug>/`, `/projects/`, `/about/`, `/blog/`), unified bottom Element with feathered top/bottom blur gradients, `#E7F336` pill highlights, upward Contact menu, italic name scramble (auto-active on mobile landing), `#E7F336` favicon, taller mobile bottom gradient, and Three.js `ScooterTotem` landing stage (`src/assets/scooter/`). |
+| **v2.1** | 2026-12-17 | *(see latest commit)* | **Gallery & INTERTEXT refinement.** Flush exact-ratio chronological Gallery View (`/projects/`) + categorized archival List View (`/projects/list/`), inline red `/ gallery - list` switcher, fixed top-right About portrait (full-bleed mobile), `Selected works >>>` red cue, edge-clamped landing pills, responsive translation-aware language links, rendered project `links:`, mobile Contact toggle fix, removed `↵` arrows globally, and full dead-code/frontmatter cleanup. |
+| **v2.0.1 (Live)** | 2026-12-17 | `31fc4cc` | Centered About portrait, left-aligned All Projects list, white LED halo on scooters, and copy updates. |
+| **v2.0** | 2026-12-16 | `315340b` | Multi-page SSG (`/` + 5 languages, `/works/<slug>/`, `/projects/`, `/about/`, `/blog/`), unified bottom Element with feathered top/bottom blur gradients, `#E7F336` pill highlights, upward Contact menu, italic name scramble (auto-active on mobile landing), `#E7F336` favicon, taller mobile bottom gradient, and Three.js `ScooterTotem` landing stage (`src/assets/scooter/`). |
 | **v2.0-rc2** | 2026-12-16 | `e97f065` | Added isolated Three.js `ScooterTotem` stage (unshaded `#E7F336` + BSOD blue batteries, white LEDs, soft shadows, 60fps click-to-scatter), italic name scramble animation, red `All Projects` wave, purple `<<<` Blog flicker, and updated ES/DE/ZH/KO translations. |
 | **v2.0-rc1** | 2026-12-16 | `2cf22b7` | Foundation rebuild: removed legacy SPA `portfolio.njk`, prototype files, and 307 MB of unused media (archived to gitignored `_archive_unused/`). Switched to multi-page SSG with clean URLs, automatic lazy image loading, and Node 20 deploy workflow. |
 | **v1.7 (Last v1 Live)** | 2026-07-02 | `7d3af23` | **Final state of the old three-pane hover portfolio** (Inter + Merriweather, 3-column desktop view, right-panel image zoom, fullscreen gallery overlay, mobile slide-out menu & bottom bar). Best reference point if you ever want to revisit the v1 design. |
@@ -20,6 +22,23 @@ This folder lives outside `src/`, so Eleventy never publishes it to the live sit
 | **v1.4** | 2026-03-20 | `5d179e5` | First mobile layout pass (burger menu + scrollable view). |
 | **v1.0** | 2026-03-18 | `a0c6a57` | `V1.0 STABLE BETA` — initial desktop three-pane portfolio with projects populated. |
 | **v0.1** | 2026-03-18 | `72769f4` | `START: portfolio_ssg` — initial Eleventy repository setup. |
+
+---
+
+## 2026-12-17 Summary (`v2.1`)
+
+### New Features
+- **All Projects Gallery & List Views:** `/projects/` opens directly on a flush, zero-gap, chronological Gallery View with exact build-time image aspect ratios (0% cropping) and top-left `Title (Year)` labels; `/projects/list/` shows an archival chronological index grouped under **Exhibitions**, **Art**, **Design**, and **Personal**. Switched inline via `All Projects ••• / gallery - list`. Use `gallery_image:` in any project's frontmatter to pick a custom gallery cover.
+- **About Portrait Layout:** `jero2.webp` sits flush edge-to-edge (top/left/right) on mobile and fixed flush to the top-right corner on desktop.
+- **Landing INTERTEXT:** Removed redundant `Home`, ordered the 5 featured projects (*Mangroves*, *OXFAM*, *Oscillations~*, *DM Hochschultage*, *PANDEMICA*) via `featured_order`, added red `Selected works >>>` flicker cue, and clamped expanding pills so they never wrap onto the next line at screen edges.
+- **Translation-Aware Languages:** Subpages only display languages that actually exist for that page (controlled via optional `translations:` frontmatter).
+- **Standalone CV URL & Project Links:** `/cv/` remains a clean shareable page with updated Amazon dates (`May 2023 – June 2024`), and `project.njk` now renders frontmatter `links:` on all 9 projects that define them.
+
+### Bugs Fixed & Cleanup
+- Fixed mobile Contact pill staying stuck open via `:focus-within` and accidentally exploding scooters on outside dismissal taps.
+- Recalculates active mobile name pill clamp on screen resize / rotation.
+- Stopped growing pill animations on all non-landing pages, deprecated `↵` arrows globally, removed duplicate `Blog` text in `/blog/` dock, and made current-page INTERTEXT buttons lighter and non-clickable.
+- Removed dead code/data: `otherProjects` collection, unused `i18n.yaml` / `site.yaml` keys, `navTitle`, dead `.project__meta` / inline styles, stale `_site/home` & `_site/works/oscillations`, and unused project `status:` / `type:` / legacy category tags (leaving only `Art`, `Design`, `Personal`, `Exhibitions`).
 
 ---
 

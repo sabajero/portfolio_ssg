@@ -2,7 +2,6 @@
 layout: project.njk
 title: "Gráfica y Educación Artística"
 year: 2021
-status: published
 description: "Internship with research group GICAEA at Universidad del Valle, focusing on experimental and classic engraving, transmediality of digital performances, and an exhibition."
 links:
   - label: "ARTGRALAB IG"
@@ -11,8 +10,6 @@ links:
     url: "https://artspaces.kunstmatrix.com/en/exhibition/1791720/gr%C3%A1fica-y-educaci%C3%B3n-art%C3%ADstica"
 categories:
   - "Art"
-  - "Research"
-  - "Internship"
   
 ---
 ![Cover](/assets/images/projects/2021_GICAEA/cover.webp)

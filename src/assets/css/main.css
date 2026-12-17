@@ -158,6 +158,35 @@ input {
   }
 }
 
+/* ── Selected Works >>> Red Flicker Animation ───────────── */
+.selected-chevrons {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.22em;
+  font-size: 0.8em;
+  letter-spacing: -0.06em;
+  vertical-align: baseline;
+}
+
+.selected-chevrons span {
+  color: rgba(240, 40, 40, 0.24);
+  animation: redFlicker 1.2s ease-in-out infinite;
+}
+
+/* Pulse left-to-right following the >>> direction toward the works */
+.selected-chevrons span:nth-child(1) { animation-delay: 0s; }
+.selected-chevrons span:nth-child(2) { animation-delay: 0.2s; }
+.selected-chevrons span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes redFlicker {
+  0%, 100% {
+    color: rgba(240, 40, 40, 0.24);
+  }
+  40% {
+    color: var(--dot-red);
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════
    LANDING PAGE — NO SCROLL, BOTTOM-ANCHORED ELEMENT
    ═══════════════════════════════════════════════════════════ */
@@ -199,7 +228,7 @@ body.landing .site-main {
   margin-right: 0.4em;
 }
 
-/* ── Interactive Pill Links (#E7F336 right-push, optically flush left) ── */
+/* ── Interactive Pill Links (elastic grow on landing only, crisp pill highlight everywhere) ── */
 .bl-link {
   display: inline;
   color: var(--ink);
@@ -208,30 +237,72 @@ body.landing .site-main {
   margin-left: -0.38em;
   border-radius: 999px;
   background-color: transparent;
-  transition:
-    padding-right 340ms var(--ease-elastic),
-    background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
 .bl-link:hover,
 .bl-link:focus-visible {
   background-color: var(--highlight);
   color: var(--ink);
-  padding-right: 1.75em;
+}
+
+body.landing .bl-link {
+  transition:
+    padding-right 340ms var(--ease-elastic),
+    background-color 140ms ease;
+}
+
+body.landing .bl-link:hover,
+body.landing .bl-link:focus-visible {
+  padding-right: var(--pill-expand-pad, 1.75em);
+}
+
+/* Current-page indicator inside INTERTEXT: lighter color, non-clickable */
+.bl-link.is-current,
+.bl-link.is-current:hover,
+.bl-link.is-current:focus-visible {
+  color: var(--ink-muted);
+  background-color: transparent;
+  cursor: default;
 }
 
 /* All Projects: bright red text */
 .bl-link--all,
-.bl-link--all:hover,
-.bl-link--all:focus-visible {
+a.bl-link--all:hover,
+a.bl-link--all:focus-visible {
   color: var(--dot-red);
+}
+
+.bl-link--all.is-current,
+.bl-link--all.is-current:hover {
+  color: rgba(240, 40, 40, 0.45);
+}
+
+.bl-link--all.is-current .dot-wave span {
+  opacity: 0.45;
 }
 
 /* Blog: purple text */
 .bl-link--blog,
-.bl-link--blog:hover,
-.bl-link--blog:focus-visible {
+a.bl-link--blog:hover,
+a.bl-link--blog:focus-visible {
   color: var(--purple-text);
+}
+
+.bl-link--blog.is-current,
+.bl-link--blog.is-current:hover {
+  color: rgba(124, 77, 255, 0.42);
+}
+
+.bl-link--blog.is-current .blog-chevrons span {
+  animation: none;
+  color: rgba(124, 77, 255, 0.35);
+}
+
+/* Inline section cue inside INTERTEXT (e.g. "Selected works >>>") */
+.bl-section-label {
+  color: var(--dot-red);
+  font-weight: 500;
 }
 
 /* ── Name (non-link, optically flush left, swaps nicknames on hover) ── */
@@ -274,10 +345,10 @@ body.landing .site-main {
 .bl-name:focus-visible,
 .bl-name.is-active {
   background-color: var(--highlight);
-  padding-right: 1.4em;
+  padding-right: var(--pill-expand-pad, 1.4em);
 }
 
-/* ── Contact Interactive Pill (expands right + grows UPWARD) ── */
+/* ── Contact Interactive Pill (grows UPWARD; expands right on landing only) ── */
 .bl-contact {
   position: relative;
   display: inline-block;
@@ -296,6 +367,12 @@ body.landing .site-main {
   border-radius: 999px;
   background-color: transparent;
   cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-radius 200ms ease;
+}
+
+body.landing .bl-contact__trigger {
   transition:
     padding-right 340ms var(--ease-elastic),
     background-color 140ms ease,
@@ -332,25 +409,45 @@ body.landing .site-main {
   white-space: nowrap;
   padding: 0.12em 0.35em;
   border-radius: 999px;
-  transition: padding-left 220ms var(--ease-elastic), opacity 140ms ease;
+  transition: opacity 140ms ease;
 }
 
 .bl-contact__menu a:hover,
 .bl-contact__menu a:focus-visible {
-  padding-left: 0.7em;
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
-.bl-contact:hover .bl-contact__trigger,
-.bl-contact:focus-within .bl-contact__trigger,
+/* Desktop hover/keyboard opens Contact; touch/mobile uses .is-open cleanly without :focus-within lock */
+@media (hover: hover) and (min-width: 821px) {
+  .bl-contact:hover .bl-contact__trigger,
+  .bl-contact:focus-within .bl-contact__trigger {
+    background-color: var(--highlight);
+    border-radius: 0.25em 999px 999px 999px;
+  }
+
+  body.landing .bl-contact:hover .bl-contact__trigger,
+  body.landing .bl-contact:focus-within .bl-contact__trigger {
+    padding-right: var(--pill-expand-pad, 1.75em);
+  }
+
+  .bl-contact:hover .bl-contact__menu,
+  .bl-contact:focus-within .bl-contact__menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
 .bl-contact.is-open .bl-contact__trigger {
   background-color: var(--highlight);
-  padding-right: 1.75em;
   border-radius: 0.25em 999px 999px 999px;
 }
 
-.bl-contact:hover .bl-contact__menu,
-.bl-contact:focus-within .bl-contact__menu,
+body.landing .bl-contact.is-open .bl-contact__trigger {
+  padding-right: var(--pill-expand-pad, 1.75em);
+}
+
 .bl-contact.is-open .bl-contact__menu {
   opacity: 1;
   visibility: visible;
@@ -369,11 +466,6 @@ body.landing .site-main {
   color: var(--ink);
 }
 
-.bl-ret {
-  font-size: 0.78em;
-  margin-left: 0.12em;
-}
-
 .bl-desc {
   color: var(--ink-muted);
   font-weight: 400;
@@ -384,11 +476,10 @@ body.landing .site-main {
   color: var(--ink);
   padding: 0.06em 0.36em 0.08em 0.36em;
   border-radius: 999px;
-  transition: padding-right 300ms var(--ease-elastic), background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
 .bl-desc a:hover {
-  padding-right: 1.1em;
   background: var(--highlight);
   color: var(--ink);
 }
@@ -398,8 +489,12 @@ body.landing .site-main {
   font-weight: 500;
 }
 
-/* ── Language Selector (black active, #E7F336 square on hover) ── */
+/* ── Language Selector (responsive spacing, black active, #E7F336 square on hover) ── */
 .bl-item--lang {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.08em;
   margin-left: 0.15em;
 }
 
@@ -407,8 +502,7 @@ body.landing .site-main {
   display: inline-block;
   color: var(--ink-muted);
   font-weight: 400;
-  padding: 0.04em 0.18em;
-  margin-right: 0.04em;
+  padding: 0.06em 0.24em;
   border-radius: 0;
   transition:
     background-color 140ms ease,
@@ -418,13 +512,6 @@ body.landing .site-main {
 .bl-lang-link.is-active {
   color: var(--ink);
   font-weight: 500;
-}
-
-.bl-lang-link.is-disabled {
-  color: var(--ink-muted);
-  opacity: 0.42;
-  cursor: default;
-  pointer-events: none;
 }
 
 a.bl-lang-link:hover,
@@ -500,54 +587,206 @@ a.bl-lang-link:focus-visible {
   overflow: visible;
 }
 
+/* ── Inline Red View Switcher inside INTERTEXT (All Projects ••• / list - gallery) ── */
+.bl-view-switch {
+  display: inline;
+  margin-left: 0.12em;
+}
+
+.bl-view-sep {
+  color: rgba(240, 40, 40, 0.42);
+  margin: 0 0.14em;
+}
+
+.bl-view-opt {
+  display: inline;
+  color: rgba(240, 40, 40, 0.46);
+  font-weight: 500;
+  padding: 0.04em 0.24em 0.06em;
+  border-radius: 999px;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.bl-view-opt.is-active {
+  color: var(--dot-red);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+}
+
+a.bl-view-opt:hover,
+a.bl-view-opt:focus-visible {
+  color: var(--dot-red);
+  background-color: var(--highlight);
+}
+
 /* ═══════════════════════════════════════════════════════════
-   ALL PROJECTS PAGE — LEFT-JUSTIFIED LIST (Title (Year))
+   ALL PROJECTS — ARCHIVAL INDEX LIST (Exhibitions, Art, Design, Personal)
    ═══════════════════════════════════════════════════════════ */
 .projects-list-wrap {
   width: 100%;
   padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) clamp(16rem, 42vh, 26rem);
 }
 
-.projects-right-list {
+.projects-category + .projects-category {
+  margin-top: 2.2em;
+}
+
+.projects-category__title {
+  color: var(--ink);
+  font-weight: 700;
+  margin-bottom: 0.45em;
+}
+
+.projects-index-list {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  gap: 0.2em;
+  gap: 0.14em;
 }
 
-.projects-right-item {
+.projects-index-item {
   width: 100%;
-  display: flex;
-  justify-content: flex-start;
+  line-height: 1.42;
 }
 
-.projects-right-link {
+.projects-index-link {
+  display: inline;
+  color: var(--ink);
+  padding: 0.06em 0.48em 0.08em 0.38em;
+  margin-left: -0.38em;
+  border-radius: 999px;
+  transition: background-color 140ms ease;
+}
+
+.projects-index-link:hover,
+.projects-index-link:focus-visible {
+  background-color: var(--highlight);
+}
+
+.projects-index-year {
   display: inline-block;
+  min-width: 2.75em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects-index-title {
   color: var(--ink);
   font-weight: 500;
-  padding: 0.14em 0.55em;
-  margin-left: -0.55em;
-  border-radius: 999px;
-  transition:
-    padding-right 320ms var(--ease-elastic),
-    background-color 140ms ease;
 }
 
-.projects-right-link:hover,
-.projects-right-link:focus-visible {
-  background-color: var(--highlight);
-  padding-right: 1.65em;
-}
-
-.projects-right-year {
+.projects-index-sep {
   color: var(--ink-muted);
-  font-weight: 400;
 }
 
-.projects-right-link:hover .projects-right-year,
-.projects-right-link:focus-visible .projects-right-year {
+.projects-index-desc {
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.projects-index-link:hover .projects-index-year,
+.projects-index-link:focus-visible .projects-index-year,
+.projects-index-link:hover .projects-index-sep,
+.projects-index-link:focus-visible .projects-index-sep,
+.projects-index-link:hover .projects-index-desc,
+.projects-index-link:focus-visible .projects-index-desc {
+  color: var(--ink-soft);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ALL PROJECTS — FLUSH CHRONOLOGICAL EXACT-RATIO GALLERY
+   Change --gallery-target-h to scale row height (bigger = fewer per row)
+   ═══════════════════════════════════════════════════════════ */
+body.projects-gallery-page .top-fade {
+  display: none;
+}
+
+.gallery-wall {
+  --gallery-target-h: clamp(220px, 24vw, 360px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 clamp(14rem, 36vh, 22rem);
+}
+
+/* Absorbs extra width on the final incomplete row so the last image never stretches giant */
+.gallery-wall::after {
+  content: "";
+  flex-grow: 10;
+}
+
+.gallery-tile {
+  position: relative;
+  display: block;
+  flex-grow: var(--ar, 1.33);
+  flex-shrink: var(--ar, 1.33);
+  flex-basis: calc(var(--ar, 1.33) * var(--gallery-target-h));
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: var(--type-size);
+  line-height: 1.25;
+  background: var(--bg-elevated);
+}
+
+.gallery-tile--empty {
+  aspect-ratio: var(--ar, 1.33);
+  background: var(--bg-elevated);
+}
+
+.gallery-tile__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.gallery-tile__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  padding: 0.24em 0.55em 0.28em 0.45em;
+  background: rgba(217, 223, 220, 0.9);
   color: var(--ink);
+  font-weight: 500;
+  transition: background-color 140ms ease;
+}
+
+.gallery-tile__year {
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-tile:hover .gallery-tile__label,
+.gallery-tile:focus-visible .gallery-tile__label {
+  background-color: var(--highlight);
+}
+
+.gallery-tile:hover .gallery-tile__year,
+.gallery-tile:focus-visible .gallery-tile__year {
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .gallery-wall::after {
+    display: none;
+  }
+
+  .gallery-tile {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .gallery-tile--empty {
+    aspect-ratio: 4 / 3;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -590,14 +829,11 @@ a.bl-lang-link:focus-visible {
   gap: 0.45em 1.2em;
   padding: 0.55em 0.95em 0.55em 0.95em;
   border-radius: 1.4em;
-  transition:
-    padding-bottom 340ms var(--ease-elastic),
-    background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
 .archive-link:hover,
 .archive-link:focus-visible {
-  padding-bottom: 1.65em;
   background-color: var(--highlight);
 }
 
@@ -667,11 +903,10 @@ a.bl-lang-link:focus-visible {
   color: var(--ink);
   padding: 0.06em 0.36em 0.08em 0.36em;
   border-radius: 999px;
-  transition: padding-right 300ms var(--ease-elastic), background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
 .prose a:hover {
-  padding-right: 1.1em;
   background: var(--highlight);
   color: var(--ink);
 }
@@ -699,6 +934,22 @@ a.bl-lang-link:focus-visible {
   max-width: 860px;
 }
 
+.project-links {
+  margin-top: 1.6em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.9em;
+}
+
+.project-links li {
+  margin-bottom: 0;
+}
+
+.cv-ongoing {
+  font-style: italic;
+  color: var(--purple-text);
+}
+
 .project-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
@@ -713,17 +964,33 @@ a.bl-lang-link:focus-visible {
   background: var(--bg-elevated);
 }
 
-/* ── About Portrait (centered first) + CV ─────────────────── */
+/* ── About Portrait (fixed flush top-right on desktop, full-bleed on mobile) ── */
+body.page-about {
+  --about-photo-w: min(clamp(240px, 28vw, 400px), 55vh);
+}
+
+body.page-about .page-wrap {
+  max-width: none;
+  margin: 0;
+  padding-right: calc(var(--about-photo-w) + var(--gutter) * 1.5);
+}
+
 .about-portrait-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 2.5rem;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--about-photo-w);
+  margin: 0;
+  padding: 0;
+  z-index: 45;
 }
 
 .about-portrait {
+  display: block;
   width: 100%;
-  max-width: 320px;
-  border-radius: 2px;
+  max-width: none;
+  height: auto;
+  border-radius: 0;
 }
 
 .cv-section-block {
@@ -808,6 +1075,14 @@ a.bl-lang-link:focus-visible {
     display: none;
   }
 
+  .bl-item--lang {
+    gap: 0.2em;
+  }
+
+  .bl-lang-link {
+    padding: 0.14em 0.34em;
+  }
+
   .archive-link {
     grid-template-columns: 3.1em 1fr;
     gap: 0.18em 0.8em;
@@ -817,8 +1092,26 @@ a.bl-lang-link:focus-visible {
     grid-column: 2;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
+  body.page-about .page-wrap {
+    padding-top: 1.5rem;
+    padding-right: var(--gutter);
+  }
+
+  .about-portrait-wrap {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    z-index: 45;
+  }
+
+  .about-portrait {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    border-radius: 0;
   }
 
   /* Taller bottom blur gradient on mobile so it reaches higher above the Element */

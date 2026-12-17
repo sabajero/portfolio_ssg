@@ -2,7 +2,6 @@
 layout: project.njk
 title: "Intermedio para practicar lo inútil"
 year: 2019
-status: published
 description: "A performative action at the 2019 Manizales International Contemporary Art Festival (FIAC), consisting of walking very slowly along a busy city street while playing the Shakuhachi flute."
 links:
   - label: "Open call details"

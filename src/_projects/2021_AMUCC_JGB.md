@@ -2,7 +2,6 @@
 layout: project.njk
 title: "Didactic Graphic Material – AMUCC"
 year: 2021
-status: published
 description: "Graphic and didactic workbook illustrations for a project on indicators of gender inequality for AMUCC coffee-growing women in Cauca, in partnership with Universidad Javeriana Cali, WWB Colombia Foundation, and Tecnicafé."
 links:
   - label: "Project Paper"
@@ -11,7 +10,6 @@ links:
     url: "https://www.javeriana.edu.co/pesquisa/empoderamiento-mujeres-caficultoras-cauca/"
 categories:
   - "Design"
-  - "Freelance"
 ---
 
 ![cover](/assets/images/projects/2021_AMUCC/cover.webp)

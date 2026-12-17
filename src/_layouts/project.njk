@@ -14,6 +14,15 @@ bodyClass: project-page
 
     <div class="prose project-body">
       {{ content | safe }}
+      {% if links and links.length > 0 %}
+        <ul class="project-links" aria-label="Related links">
+          {% for link in links %}
+            {% if link.url %}
+              <li><a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label or link.url }}</a></li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% endif %}
     </div>
 
     {% if images and images.length > 0 %}
@@ -32,7 +41,7 @@ bodyClass: project-page
     <div class="project-dock__inner">
       <p class="baseline-stream">
         <span class="bl-item">
-          <span class="bl-title-static">{{ title }} <span class="bl-year">{{ year }}</span><span class="bl-ret" aria-hidden="true">↵</span></span>
+          <span class="bl-title-static">{{ title }} <span class="bl-year">{{ year }}</span></span>
           {% if description %}<span class="bl-desc">{{ description | mdLinks | safe }}</span>{% endif %}
         </span>
 

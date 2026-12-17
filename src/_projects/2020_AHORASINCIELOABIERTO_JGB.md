@@ -2,8 +2,6 @@
 layout: project.njk
 title: "Ahora sin cielo abierto"
 year: 2020
-status: published
-featured: true
 description: ""
 links:
   - label: "Original page (Tumblr)"
@@ -12,8 +10,6 @@ links:
     url: "https://www.cali.gov.co/cultura/publicaciones/153424/areas-convocatoria-unidos-por-la-vida-2020/"
 categories:
   - "Art"
-  - "Research"
-  - "Grant"
 ---
 ![cover](/assets/images/projects/2020_CIELO/4.webp)
 *Camilo, Brisas de los Álamos.*

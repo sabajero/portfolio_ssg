@@ -2,7 +2,6 @@
 layout: project.njk
 title: "Letras Ilustradas: Bello 2019"
 year: "2019"
-status: published
 description: "Participation in an international illustration call to create images for the book 'Escondidijo', resulting in an exhibition at the Marco Fidel Suarez Library in Bello, Antioquia."
 links:
   - label: "Letras Ilustradas Instagram"

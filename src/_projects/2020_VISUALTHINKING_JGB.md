@@ -2,11 +2,9 @@
 layout: project.njk
 title: "Visual Thinking"
 year: 2020
-status: published
 description: "Live Visual Thinking and graphic design for webinars, workshops, and academic events at Universidad Javeriana, Icesi, OEM, Oxfam, CVC, and Universidad del Valle — 2020 to 2022."
 categories:
   - "Design"
-  - "Freelance"
 ---
 
 ![cover](/assets/images/projects/2020_VISUAL/cover.webp)

@@ -1,0 +1,30 @@
+---
+layout: base.njk
+title: "All Projects"
+permalink: /projects/
+bodyClass: projects-gallery-page
+description: "Visual gallery of all works and projects."
+---
+
+<section class="project-shell">
+  <div class="gallery-wall" aria-label="All Projects Gallery">
+    {% for project in collections.projects %}
+      {% set cover = project | projectCover %}
+      {% set ar = cover | imageAspectRatio %}
+      <a href="{{ project.url }}" class="gallery-tile{% if not cover %} gallery-tile--empty{% endif %}" style="--ar: {{ ar }};">
+        {% if cover %}
+          <img src="{{ cover }}" alt="{{ project.data.title }}" class="gallery-tile__img" loading="lazy" decoding="async" />
+        {% endif %}
+        <span class="gallery-tile__label">{{ project.data.title }} <span class="gallery-tile__year">({{ project.data.year }})</span></span>
+      </a>
+    {% endfor %}
+  </div>
+
+  <footer class="project-dock" aria-label="Page navigation">
+    <div class="project-dock__inner">
+      <p class="baseline-stream">
+        {% include "dock-links.njk" %}
+      </p>
+    </div>
+  </footer>
+</section>

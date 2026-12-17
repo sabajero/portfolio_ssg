@@ -2,11 +2,9 @@
 layout: project.njk
 title: "¡Qué no le pase comadre!"
 year: 2022
-status: published
 description: "Short comic designed and illustrated as part of a health research project characterizing the health status of women in Buenaventura and Guapi."
 categories:
   - "Design"
-  - "Freelance"
 ---
 ![cover](/assets/images/projects/2022_COMADRE/cover.webp)
 

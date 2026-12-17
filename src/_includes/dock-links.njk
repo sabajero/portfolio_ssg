@@ -1,12 +1,17 @@
-{# Shared interactive navigation stream used inside the fixed bottom Element on all subpages #}
+{# Shared INTERTEXT navigation used inside the fixed bottom Element on all subpages #}
 {% set activeLang = pageLang or 'en' %}
+{% set onProjects = bodyClass == 'projects-page' or bodyClass == 'projects-gallery-page' %}
 
 <span class="bl-item">
-  <a href="/" class="bl-link">Home<span class="bl-ret" aria-hidden="true">↵</span></a>
+  <a href="/" class="bl-link">Home</a>
 </span>
 
 <span class="bl-item">
-  <a href="/about/" class="bl-link">About<span class="bl-ret" aria-hidden="true">↵</span></a>
+  {%- if bodyClass == 'page-about' -%}
+    <span class="bl-link is-current" aria-current="page">About</span>
+  {%- else -%}
+    <a href="/about/" class="bl-link">About</a>
+  {%- endif -%}
 </span>
 
 <span class="bl-item">
@@ -21,13 +26,50 @@
 </span>
 
 <span class="bl-item">
-  <a href="/projects/" class="bl-link bl-link--all">All Projects<span class="bl-ret" aria-hidden="true">↵</span><span class="dot-wave" aria-hidden="true"><span></span><span></span><span></span></span></a>
+  {%- if onProjects -%}
+    <span class="bl-link bl-link--all is-current" aria-current="page">All Projects<span class="dot-wave" aria-hidden="true"><span></span><span></span><span></span></span></span>
+    <span class="bl-view-switch" role="group" aria-label="Projects view">
+      <span class="bl-view-sep" aria-hidden="true">/</span>
+      {%- if bodyClass == 'projects-gallery-page' -%}
+        <span class="bl-view-opt is-active" aria-current="page">gallery</span>
+        <span class="bl-view-sep" aria-hidden="true">-</span>
+        <a href="/projects/list/" class="bl-view-opt">list</a>
+      {%- else -%}
+        <a href="/projects/" class="bl-view-opt">gallery</a>
+        <span class="bl-view-sep" aria-hidden="true">-</span>
+        <span class="bl-view-opt is-active" aria-current="page">list</span>
+      {%- endif -%}
+    </span>
+  {%- else -%}
+    <a href="/projects/" class="bl-link bl-link--all">All Projects<span class="dot-wave" aria-hidden="true"><span></span><span></span><span></span></span></a>
+  {%- endif -%}
 </span>
 
 <span class="bl-item">
-  <a href="/blog/" class="bl-link bl-link--blog">Blog<span class="bl-ret" aria-hidden="true">↵</span><span class="blog-chevrons" aria-hidden="true"><span>&lt;</span><span>&lt;</span><span>&lt;</span></span></a>
+  {%- if bodyClass == 'blog-index' -%}
+    <span class="bl-link bl-link--blog is-current" aria-current="page">Blog<span class="blog-chevrons" aria-hidden="true"><span>&lt;</span><span>&lt;</span><span>&lt;</span></span></span>
+  {%- else -%}
+    <a href="/blog/" class="bl-link bl-link--blog">Blog<span class="blog-chevrons" aria-hidden="true"><span>&lt;</span><span>&lt;</span><span>&lt;</span></span></a>
+  {%- endif -%}
 </span>
 
+{# Only render languages actually available for this page (add `translations:` in frontmatter when translated) #}
 <span class="bl-item bl-item--lang" role="group" aria-label="Language">
-  {%- for l in i18n.languages -%}{% if l.code == 'en' %}<span class="bl-lang-link is-active" aria-current="true">{{ l.label }}</span>{% else %}<span class="bl-lang-link is-disabled" aria-disabled="true">{{ l.label }}</span>{% endif %}{%- endfor -%}
+  {%- if translations -%}
+    {%- for l in i18n.languages -%}
+      {%- if translations[l.code] -%}
+        {%- if l.code == activeLang -%}
+          <span class="bl-lang-link is-active" aria-current="true">{{ l.label }}</span>
+        {%- else -%}
+          <a href="{{ translations[l.code] }}" class="bl-lang-link" hreflang="{{ l.code }}">{{ l.label }}</a>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- for l in i18n.languages -%}
+      {%- if l.code == activeLang -%}
+        <span class="bl-lang-link is-active" aria-current="true">{{ l.label }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
 </span>

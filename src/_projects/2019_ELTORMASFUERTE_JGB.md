@@ -2,12 +2,10 @@
 layout: project.njk
 title: "El toro más fuerte"
 year: 2019
-status: published
 description: "An animation project drawing from personal experience of familial disappearance to explore collective narratives of disappearance phenomena in Colombia in the 1980s."
 categories:
   - "Art"
   - "Personal"
-  - "Research"
 images:
   - "/assets/images/projects/2019_TORO/1 Héctor.webp"
   - "/assets/images/projects/2019_TORO/1 toro.webp"

@@ -1,20 +1,43 @@
 ---
 layout: base.njk
-title: "All Projects"
-permalink: /projects/
+title: "All Projects — List"
+permalink: /projects/list/
 bodyClass: projects-page
 description: "Complete list of all works and projects."
 ---
 
+{% macro categoryBlock(id, heading, items, isFirst) %}
+  {% if items and items.length > 0 %}
+    <section class="projects-category" aria-labelledby="{{ id }}">
+      {% if isFirst %}
+        <h1 id="{{ id }}" class="projects-category__title">{{ heading }}</h1>
+      {% else %}
+        <h2 id="{{ id }}" class="projects-category__title">{{ heading }}</h2>
+      {% endif %}
+      <ul class="projects-index-list">
+        {% for project in items %}
+          <li class="projects-index-item">
+            <a href="{{ project.url }}" class="projects-index-link">
+              <span class="projects-index-year">{{ project.data.year }}</span>
+              <span class="projects-index-title">{{ project.data.title }}</span>
+              {%- if project.data.subtitle or project.data.description -%}
+                <span class="projects-index-sep" aria-hidden="true"> ~ </span>
+                <span class="projects-index-desc">{{ project.data.subtitle or (project.data.description | shortDesc(88)) }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endmacro %}
+
 <section class="project-shell">
   <div class="projects-list-wrap">
-    <ul class="projects-right-list">
-      {% for project in collections.projects %}
-        <li class="projects-right-item">
-          <a href="{{ project.url }}" class="projects-right-link">{{ project.data.title }} <span class="projects-right-year">({{ project.data.year }})</span></a>
-        </li>
-      {% endfor %}
-    </ul>
+    {{ categoryBlock('cat-exhibitions', 'Exhibitions', collections.exhibitionsProjects, true) }}
+    {{ categoryBlock('cat-art', 'Art', collections.artProjects, false) }}
+    {{ categoryBlock('cat-design', 'Design', collections.designProjects, false) }}
+    {{ categoryBlock('cat-personal', 'Personal', collections.personalProjects, false) }}
   </div>
 
   <footer class="project-dock" aria-label="Page navigation">

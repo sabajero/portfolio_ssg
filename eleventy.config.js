@@ -1,4 +1,67 @@
+import fs from "node:fs";
 import yaml from "js-yaml";
+
+function getImageAspectRatio(filePath) {
+  if (!filePath || !fs.existsSync(filePath)) return 1.33;
+  try {
+    const buf = fs.readFileSync(filePath);
+    let w = 0;
+    let h = 0;
+    // PNG
+    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+      w = buf.readUInt32BE(16);
+      h = buf.readUInt32BE(20);
+    }
+    // WebP
+    else if (buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
+      const chunk = buf.toString("ascii", 12, 16);
+      if (chunk === "VP8X") {
+        w = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+        h = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+      } else if (chunk === "VP8 ") {
+        w = buf.readUInt16LE(26) & 0x3fff;
+        h = buf.readUInt16LE(28) & 0x3fff;
+      } else if (chunk === "VP8L") {
+        const b = buf.readUInt32LE(21);
+        w = (b & 0x3fff) + 1;
+        h = ((b >> 14) & 0x3fff) + 1;
+      }
+    }
+    // GIF
+    else if (buf.toString("ascii", 0, 3) === "GIF") {
+      w = buf.readUInt16LE(6);
+      h = buf.readUInt16LE(8);
+    }
+    // JPEG
+    else if (buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i < buf.length - 9) {
+        if (buf[i] !== 0xff) {
+          i++;
+          continue;
+        }
+        const marker = buf[i + 1];
+        if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+          i += 2;
+          continue;
+        }
+        const len = buf.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+          h = buf.readUInt16BE(i + 5);
+          w = buf.readUInt16BE(i + 7);
+          break;
+        }
+        i += 2 + len;
+      }
+    }
+    if (w > 0 && h > 0) {
+      return Number((w / h).toFixed(4));
+    }
+  } catch {
+    // Fallback below
+  }
+  return 1.33;
+}
 
 export default function (eleventyConfig) {
   // YAML data files
@@ -7,7 +70,7 @@ export default function (eleventyConfig) {
   // Copy static assets into _site/
   eleventyConfig.addPassthroughCopy("src/assets");
 
-  // Helper: sort projects newest -> oldest, then alphabetically
+  // Helper: sort projects newest -> oldest, then featured_order, then alphabetically
   const sortProjects = (items) =>
     items
       .filter((item) => item.data.status !== "draft")
@@ -15,30 +78,69 @@ export default function (eleventyConfig) {
         const yearA = Number(a.data.year) || 0;
         const yearB = Number(b.data.year) || 0;
         if (yearA !== yearB) return yearB - yearA;
+        const ordA = Number(a.data.featured_order) || 999;
+        const ordB = Number(b.data.featured_order) || 999;
+        if (ordA !== ordB) return ordA - ordB;
         return (a.data.title || "").localeCompare(b.data.title || "");
       });
 
-  // All published projects
+  // Helper: case-insensitive category check
+  const hasCategory = (item, name) =>
+    Array.isArray(item.data.categories) &&
+    item.data.categories.some((c) => String(c).toLowerCase() === name.toLowerCase());
+
+  // All published projects (newest -> oldest)
   eleventyConfig.addCollection("projects", (collectionApi) => {
     return sortProjects(collectionApi.getFilteredByGlob("src/_projects/*.md"));
   });
 
-  // Main showcased projects (featured: true)
-  eleventyConfig.addCollection("mainProjects", (collectionApi) => {
+  // Category collections for List View (/projects/)
+  eleventyConfig.addCollection("exhibitionsProjects", (collectionApi) => {
     return sortProjects(
       collectionApi
         .getFilteredByGlob("src/_projects/*.md")
-        .filter((item) => item.data.featured === true)
+        .filter((item) => hasCategory(item, "exhibitions") || hasCategory(item, "exhibition"))
     );
   });
 
-  // Other projects (all published projects not marked featured: true)
-  eleventyConfig.addCollection("otherProjects", (collectionApi) => {
+  eleventyConfig.addCollection("artProjects", (collectionApi) => {
     return sortProjects(
       collectionApi
         .getFilteredByGlob("src/_projects/*.md")
-        .filter((item) => item.data.featured !== true)
+        .filter((item) => hasCategory(item, "art"))
     );
+  });
+
+  eleventyConfig.addCollection("designProjects", (collectionApi) => {
+    return sortProjects(
+      collectionApi
+        .getFilteredByGlob("src/_projects/*.md")
+        .filter((item) => hasCategory(item, "design"))
+    );
+  });
+
+  eleventyConfig.addCollection("personalProjects", (collectionApi) => {
+    return sortProjects(
+      collectionApi
+        .getFilteredByGlob("src/_projects/*.md")
+        .filter((item) => hasCategory(item, "personal"))
+    );
+  });
+
+  // Main showcased projects (featured: true, ordered by featured_order then year desc)
+  eleventyConfig.addCollection("mainProjects", (collectionApi) => {
+    return collectionApi
+      .getFilteredByGlob("src/_projects/*.md")
+      .filter((item) => item.data.status !== "draft" && item.data.featured === true)
+      .sort((a, b) => {
+        const ordA = Number(a.data.featured_order) || 999;
+        const ordB = Number(b.data.featured_order) || 999;
+        if (ordA !== ordB) return ordA - ordB;
+        const yearA = Number(a.data.year) || 0;
+        const yearB = Number(b.data.year) || 0;
+        if (yearA !== yearB) return yearB - yearA;
+        return (a.data.title || "").localeCompare(b.data.title || "");
+      });
   });
 
   // Blog posts (newest -> oldest)
@@ -75,6 +177,34 @@ export default function (eleventyConfig) {
       /\[([^\]]+)\]\(([^)]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
     );
+  });
+
+  // Pick a project's representative image: gallery_image -> cover_image -> images[0] -> first image in markdown
+  eleventyConfig.addFilter("projectCover", (item) => {
+    if (!item || !item.data) return null;
+    if (item.data.gallery_image) return String(item.data.gallery_image).trim();
+    if (item.data.cover_image) return String(item.data.cover_image).trim();
+    if (Array.isArray(item.data.images)) {
+      const first = item.data.images.find((img) => typeof img === "string" && img.trim());
+      if (first) return first.trim();
+    }
+    if (item.inputPath && fs.existsSync(item.inputPath)) {
+      const raw = fs.readFileSync(item.inputPath, "utf8").replace(/^---[\s\S]*?---/, "");
+      const matches = [
+        ...[...raw.matchAll(/!\[[^\]]*\]\((\/assets\/[^)]+)\)/g)].map((m) => m[1].trim()),
+        ...[...raw.matchAll(/<img[^>]+src=["'](\/assets\/[^"']+)["']/gi)].map((m) => m[1].trim()),
+      ];
+      const staticImg = matches.find((src) => /\.(webp|jpe?g|png|avif)$/i.test(src));
+      return staticImg || matches[0] || null;
+    }
+    return null;
+  });
+
+  // Natural aspect ratio of an image inside src/assets for flush variable-shape gallery rows
+  eleventyConfig.addFilter("imageAspectRatio", (src) => {
+    if (!src) return 1.33;
+    const diskPath = "src" + decodeURI(String(src));
+    return getImageAspectRatio(diskPath);
   });
 
   // Automatic lazy-loading & async decoding on all content images

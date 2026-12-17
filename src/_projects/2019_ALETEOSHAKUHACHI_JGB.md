@@ -2,7 +2,6 @@
 layout: project.njk
 title: "Aleteo Shakuhachi Project"
 year: 2019
-status: published
 description: "An artistic and educational project to teach, build and explore the possibilities of the Japanese Shakuhachi flute outside of meditation contexts."
 links:
   - label: "Official Facebook Page"
@@ -11,7 +10,6 @@ links:
     url: "https://www.youtube.com/watch?v=XuXnmje0cSk&t=2s&ab_channel=sabajero"
 categories:
   - "Art"
-  - "Education"
   - "Personal"
 images:
   - "/assets/images/projects/2019_ALETEO/Shaku_0210.webp"

@@ -2,14 +2,12 @@
 layout: project.njk
 title: "Cartografías de la Discapacidad"
 year: 2021
-status: published
 description: ""
 links:
   - label: "CLACSO Publication"
     url: "https://www.clacso.org/cartografias-de-la-discapacidad/"
 categories:
   - "Design"
-  - "Freelance"
 ---
 
 ![cover](/assets/images/projects/2021_CARTOGRAFIAS/1.webp)

@@ -2,14 +2,12 @@
 layout: project.njk
 title: "Ubu Roi"
 year: 2019
-status: published
 description: "Participation as actor, musician, and photographer in the play 'Ubu Roi' with the theater collective 'Entrada Libre' at Universidad del Valle. The group won first place at the national university theater encounter in Pasto, 2019."
 links:
   - label: "About Festival ASCUN"
     url: "https://www.facebook.com/colectivo.teatroentradalibre/"
 categories:
-  - "Group Project"
-  - "Theater"
+  - "Personal"
 images:
   - /assets/images/projects/2019_UBU/UBU_186.webp
   - /assets/images/projects/2019_UBU/UBU_126.webp

@@ -2,7 +2,6 @@
 layout: project.njk
 title: "Noctámbulas Permanentes"
 year: 2020
-status: published
 description: "Home muralism project born during Covid-19 confinement, documenting insects dying around house lights as a reflection on environmental impact. Pre-selected for PROGRAMA C DIGITAL – Museo La Tertulia 2021."
 categories:
   - "Art"

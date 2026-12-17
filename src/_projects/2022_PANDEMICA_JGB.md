@@ -2,13 +2,13 @@
 layout: project.njk
 title: "PANDEMICA"
 year: 2022
-status: published
 featured: true
+featured_order: 5
 description: "Meritorious Degree Work at Universidad del Valle reflecting on the Covid-19 pandemic through research-creation methodology and a virtual art book."
+gallery_image: "/assets/images/projects/2022_PANDEMICA/1/1.webp"
 categories:
   - "Art"
-  - "Research"
-  - "Thesis"
+  - "Exhibitions"
 ---
 <div class="pv-artbook-carousel" id="pandemica-carousel">
   <button class="pv-gallery-ctrl prev"><span class="pv-arrow" style="display:inline-block; transform: rotate(90deg);">▼</span></button>
