@@ -9,11 +9,19 @@ description: "Visual gallery of all works and projects."
 <section class="project-shell">
   <div class="gallery-wall" aria-label="All Projects Gallery">
     {% for project in collections.projects %}
-      {% set cover = project | projectCover %}
-      {% set ar = cover | imageAspectRatio %}
-      <a href="{{ project.url }}" class="gallery-tile{% if not cover %} gallery-tile--empty{% endif %}" style="--ar: {{ ar }};">
+      {% set cover = project | projectGalleryImage %}
+      {% set dims = cover | imageDims %}
+      <a href="{{ project.url }}" class="gallery-tile{% if not cover %} gallery-tile--empty{% endif %}" style="--ar: {{ dims.ar }};">
         {% if cover %}
-          <img src="{{ cover }}" alt="{{ project.data.title }}" class="gallery-tile__img" loading="lazy" decoding="async" />
+          <img
+            src="{{ cover }}"
+            alt="{{ project.data.title }}"
+            width="{{ dims.w }}"
+            height="{{ dims.h }}"
+            class="gallery-tile__img"
+            {% if loop.index0 < 4 %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            decoding="async"
+          />
         {% endif %}
         <span class="gallery-tile__label">{{ project.data.title }} <span class="gallery-tile__year">({{ project.data.year }})</span></span>
       </a>

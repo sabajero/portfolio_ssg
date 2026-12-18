@@ -725,6 +725,7 @@ body.projects-gallery-page .top-fade {
   flex-grow: var(--ar, 1.33);
   flex-shrink: var(--ar, 1.33);
   flex-basis: calc(var(--ar, 1.33) * var(--gallery-target-h));
+  aspect-ratio: var(--ar, 1.33);
   max-width: 100%;
   margin: 0;
   padding: 0;

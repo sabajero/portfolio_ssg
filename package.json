@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "eleventy --serve --watch",
     "build": "rm -rf _site && eleventy",
-    "clean": "rm -rf _site"
+    "clean": "rm -rf _site",
+    "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.0.0",

@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import yaml from "js-yaml";
 
-function getImageAspectRatio(filePath) {
-  if (!filePath || !fs.existsSync(filePath)) return 1.33;
+function getImageDims(filePath) {
+  const fallback = { w: 800, h: 600, ar: 1.33 };
+  if (!filePath || !fs.existsSync(filePath)) return fallback;
   try {
     const buf = fs.readFileSync(filePath);
     let w = 0;
@@ -55,12 +56,21 @@ function getImageAspectRatio(filePath) {
       }
     }
     if (w > 0 && h > 0) {
-      return Number((w / h).toFixed(4));
+      return { w, h, ar: Number((w / h).toFixed(4)) };
     }
   } catch {
     // Fallback below
   }
-  return 1.33;
+  return fallback;
+}
+
+function slugifyProject(str) {
+  return String(str)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export default function (eleventyConfig) {
@@ -180,7 +190,7 @@ export default function (eleventyConfig) {
   });
 
   // Pick a project's representative image: gallery_image -> cover_image -> images[0] -> first image in markdown
-  eleventyConfig.addFilter("projectCover", (item) => {
+  const resolveProjectCover = (item) => {
     if (!item || !item.data) return null;
     if (item.data.gallery_image) return String(item.data.gallery_image).trim();
     if (item.data.cover_image) return String(item.data.cover_image).trim();
@@ -198,13 +208,26 @@ export default function (eleventyConfig) {
       return staticImg || matches[0] || null;
     }
     return null;
+  };
+
+  eleventyConfig.addFilter("projectCover", resolveProjectCover);
+
+  // Use lightweight pre-generated thumbnail in Gallery View if present, else fall back to full cover
+  eleventyConfig.addFilter("projectGalleryImage", (item) => {
+    if (!item || !item.data) return null;
+    const base = item.data.slug || item.data.title || item.fileSlug;
+    if (base) {
+      const thumbRel = `/assets/images/thumbs/${slugifyProject(base)}.webp`;
+      if (fs.existsSync(`src${thumbRel}`)) return thumbRel;
+    }
+    return resolveProjectCover(item);
   });
 
-  // Natural aspect ratio of an image inside src/assets for flush variable-shape gallery rows
-  eleventyConfig.addFilter("imageAspectRatio", (src) => {
-    if (!src) return 1.33;
+  // Natural dimensions & aspect ratio of an image inside src/assets (prevents layout shift)
+  eleventyConfig.addFilter("imageDims", (src) => {
+    if (!src) return { w: 800, h: 600, ar: 1.33 };
     const diskPath = "src" + decodeURI(String(src));
-    return getImageAspectRatio(diskPath);
+    return getImageDims(diskPath);
   });
 
   // Automatic lazy-loading & async decoding on all content images
