@@ -9,7 +9,8 @@ This folder lives outside `src/`, so Eleventy never publishes it to the live sit
 
 | Version | Date | Commit | Description |
 | :--- | :--- | :--- | :--- |
-| **v2.2 (Live)** | 2026-12-18 | *(latest)* | **Fast image loading & zero-dep WebP optimizer.** Converted 154 `.webp` images to true WebP (`-35.5 MB`), added `scripts/optimize-images.mjs` + `src/assets/images/thumbs/` (Gallery View `11.07 MB -> 1.27 MB`), build-time `width`/`height`/`aspect-ratio` (zero layout shift), and eager/high-priority loading on the first 4 gallery tiles. Documented in `docs/image-optimization.md`. |
+| **v2.3 (Live)** | 2026-12-19 | *(latest)* | **Project editorial layout kit, centered pages, tighter scroll clearance & Oscillations~ showcase.** Centered `.project-body` / `.project-gallery`, added pure-CSS Project Media Layout Kit (`img-xs/sm/md/wide/full`, `row-2/3/4`, `gap-*`, `wide`, `full`, `crop`, `valign-*`, documented in `docs/project-layouts.md`), unified tight `--dock-clearance` across all scrollable pages, and curated/compressed 13 Oscillations~ Festival assets (`21 MB -> 4.1 MB` total, replacing `.mov` with cross-browser H.264 `.mp4`). |
+| **v2.2** | 2026-12-18 | `168278a` | **Fast image loading & zero-dep WebP optimizer.** Converted 154 `.webp` images to true WebP (`-35.5 MB`), added `scripts/optimize-images.mjs` + `src/assets/images/thumbs/` (Gallery View `11.07 MB -> 1.27 MB`), build-time `width`/`height`/`aspect-ratio` (zero layout shift), and eager/high-priority loading on the first 4 gallery tiles. Documented in `docs/image-optimization.md`. |
 | **v2.1** | 2026-12-17 | `69999d6` | **Gallery & INTERTEXT refinement.** Flush exact-ratio chronological Gallery View (`/projects/`) + categorized archival List View (`/projects/list/`), inline red `/ gallery - list` switcher, fixed top-right About portrait (full-bleed mobile), `Selected works >>>` red cue, edge-clamped landing pills, responsive translation-aware language links, rendered project `links:`, mobile Contact toggle fix, removed `↵` arrows globally, and full dead-code/frontmatter cleanup. |
 | **v2.0.1 (Live)** | 2026-12-17 | `31fc4cc` | Centered About portrait, left-aligned All Projects list, white LED halo on scooters, and copy updates. |
 | **v2.0** | 2026-12-16 | `315340b` | Multi-page SSG (`/` + 5 languages, `/works/<slug>/`, `/projects/`, `/about/`, `/blog/`), unified bottom Element with feathered top/bottom blur gradients, `#E7F336` pill highlights, upward Contact menu, italic name scramble (auto-active on mobile landing), `#E7F336` favicon, taller mobile bottom gradient, and Three.js `ScooterTotem` landing stage (`src/assets/scooter/`). |
@@ -23,6 +24,22 @@ This folder lives outside `src/`, so Eleventy never publishes it to the live sit
 | **v1.4** | 2026-03-20 | `5d179e5` | First mobile layout pass (burger menu + scrollable view). |
 | **v1.0** | 2026-03-18 | `a0c6a57` | `V1.0 STABLE BETA` — initial desktop three-pane portfolio with projects populated. |
 | **v0.1** | 2026-03-18 | `72769f4` | `START: portfolio_ssg` — initial Eleventy repository setup. |
+
+---
+
+## 2026-12-19 Summary (`v2.3`)
+
+### Current State & New Features
+- **Centered Project Pages:** Fixed desktop left-shift by centering `.project-body` and `.project-gallery` (`max-width: 860px; margin: 0 auto`) inside `.page-wrap`, with `overflow-x: clip` on `body.project-page` so full-bleed breakouts never trigger horizontal scrollbars.
+- **Project Media Layout Kit (`src/assets/css/main.css`, documented in `docs/project-layouts.md`):** Zero-JS composable CSS classes usable inside any `src/_projects/*.md`:
+  - Single sizes: `img-xs` (`280px`), `img-sm` (`440px`), `img-md` (`640px`), `img-wide` (`1200px`), `img-full` (flush `100vw` edge-to-edge), plus `align-left` / `align-right`.
+  - Multi-image rows: `row-2`, `row-3`, `row-4` (with `> p { display: contents; }` so standard Markdown images work seamlessly inside row containers).
+  - Combinable modifiers: `gap-none`, `gap-sm`, `gap-lg`, `wide`, `full`, `valign-center`, `valign-bottom`, `crop`, `keep-row`.
+- **Tighter Scroll Clearance (`--dock-clearance`):** Replaced the old `42vh` bottom padding with a single tunable `--dock-clearance` variable (tighter on Gallery/List/About/Blog, slightly taller on Project pages for the bottom description) and zeroed trailing margin on `.prose > :last-child` so scroll ends cleanly right above the INTERTEXT.
+- **Oscillations~ Festival Showcase (`2026.2_OSCILLATIONS_JGB.md`):** Added 7 newly compressed WebP photos + 1 street loop video (`21.1 MB -> 1.47 MB`), replaced the Safari-only `7.0 MB` `OSC_video.mov` and `event.webp.jpg` with `osc_motion.mp4` (`1.4 MB`) and `event.webp` (`96 KB`), and structured the full 13-asset case study (`4.1 MB` total) using the layout kit.
+
+### Bugs Fixed
+- Fixed CSS cascade override where `.row-*` shorthand `margin: 1.8em 0` wiped out `.wide` and `.full` horizontal breakout margins (switched to `margin-block: 1.8em` and placed `.wide` / `.full` after `.row-*`).
 
 ---
 
